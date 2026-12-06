@@ -228,6 +228,63 @@ export function ResumeExamplesPage() {
 						</div>
 					</div>
 
+					{/* Crawlable All-Roles Directory (ensures every profession's ATS keywords & summaries are indexed in static HTML) */}
+					<section aria-labelledby="all-roles-directory" className="mt-16">
+						<div className="max-w-2xl">
+							<h2 id="all-roles-directory" className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+								All ATS resume examples &amp; keyword guides by role
+							</h2>
+							<p className="mt-2 text-sm text-ink-3">
+								Compare target salaries, top recruiter keywords, and recommended ATS layouts across every profession.
+							</p>
+						</div>
+
+						<div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+							{RESUME_ROLE_EXAMPLES.map((item) => (
+								<article
+									key={item.id}
+									id={item.id}
+									className="flex flex-col justify-between rounded-xl border border-line bg-surface p-5 shadow-2xs"
+								>
+									<div>
+										<div className="flex items-center justify-between gap-2">
+											<Badge variant="neutral" className="text-[10.5px]">
+												{item.category}
+											</Badge>
+											<span className="text-[11px] font-medium text-ink-3">{item.salaryRange}</span>
+										</div>
+										<h3 className="mt-2.5 text-base font-bold text-ink">{item.title}</h3>
+										<p className="mt-2 text-xs leading-relaxed text-ink-2">{item.summary}</p>
+										<div className="mt-3 flex flex-wrap gap-1">
+											{item.keywords.slice(0, 6).map((kw) => (
+												<span
+													key={kw}
+													className="rounded border border-line/70 bg-sunken/50 px-1.5 py-0.5 text-[10.5px] text-ink-2"
+												>
+													{kw}
+												</span>
+											))}
+										</div>
+									</div>
+
+									<div className="mt-4 flex items-center justify-between border-t border-line/60 pt-3 text-xs">
+										<span className="text-ink-3">Template: {item.templateName}</span>
+										<button
+											type="button"
+											onClick={() => {
+												setActiveRoleId(item.id);
+												window.scrollTo({ top: 0, behavior: "smooth" });
+											}}
+											className="cursor-pointer font-semibold text-accent-text hover:underline"
+										>
+											View bullets →
+										</button>
+									</div>
+								</article>
+							))}
+						</div>
+					</section>
+
 					{/* FAQ Section */}
 					<section aria-labelledby="examples-faq" className="mt-16">
 						<div className="max-w-2xl">

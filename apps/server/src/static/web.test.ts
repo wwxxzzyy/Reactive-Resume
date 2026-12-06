@@ -35,8 +35,11 @@ vi.mock("@reactive-resume/utils/locale", async (importOriginal) => {
 
 const { handleWebApp } = await import("./web");
 
-const searchLink =
-	'<https://context7.com/api/v2/ask?siteKey=ask_b3fd9335a63f1b21b1a814ac>; rel="search"; type="text/plain"; title="Search DipperGo"';
+const searchLink = [
+	'<https://context7.com/api/v2/ask?siteKey=ask_b3fd9335a63f1b21b1a814ac>; rel="search"; type="text/plain"; title="Search DipperGo"',
+	'</llms.txt>; rel="alternate"; type="text/markdown"; title="LLM Knowledge Base"',
+	'</llms-full.txt>; rel="alternate"; type="text/markdown"; title="Complete LLM Knowledge Base"',
+].join(", ");
 
 describe("web app fallback classification", () => {
 	beforeEach(() => {

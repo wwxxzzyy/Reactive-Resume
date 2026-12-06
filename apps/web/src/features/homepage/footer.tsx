@@ -14,7 +14,7 @@ type FooterLink =
 	| { label: string; href: string; badge?: string; highlight?: boolean }
 	| {
 			label: string;
-			to: "/ats-checker" | "/auth/login" | "/auth/register" | "/resume-templates";
+			to: "/ats-checker" | "/auth/login" | "/auth/register" | "/resume-examples" | "/resume-templates";
 			badge?: string;
 			highlight?: boolean;
 	  };
@@ -25,22 +25,22 @@ const getColumns = (): { id: string; title: string; links: FooterLink[] }[] => [
 		title: "Product & Tools",
 		links: [
 			{ label: "Resume Templates", to: "/resume-templates", badge: "12 ATS" },
+			{ label: "Resume Examples", to: "/resume-examples", badge: "6 Roles" },
 			{ label: "ATS Resume Scanner", to: "/ats-checker", badge: "Free Scan", highlight: true },
 			{ label: "AI Credit Packs", href: "#ai-credits", badge: "No Sub", highlight: true },
 			{ label: "Job Tracker Kanban", to: "/auth/register" },
-			{ label: "Platform Features", href: "#features" },
 			{ label: "Export Engine", href: "#capabilities" },
 		],
 	},
 	{
 		id: "templates",
-		title: "Templates by Role",
+		title: "Examples & Templates",
 		links: [
-			{ label: "Single-Column Formats", to: "/resume-templates" },
-			{ label: "Two-Column Modern", to: "/resume-templates" },
-			{ label: "Executive & Leadership", to: "/resume-templates" },
-			{ label: "Tech & Engineering", to: "/resume-templates" },
-			{ label: "Creative & Product", to: "/resume-templates" },
+			{ label: "Software Engineer Resume", href: "/resume-examples#software-engineer" },
+			{ label: "Product Manager Resume", href: "/resume-examples#product-manager" },
+			{ label: "Data Analyst Resume", href: "/resume-examples#data-analyst" },
+			{ label: "Registered Nurse Resume", href: "/resume-examples#registered-nurse" },
+			{ label: "Entry-Level & Graduate", href: "/resume-examples#entry-level" },
 		],
 	},
 	{
@@ -49,8 +49,9 @@ const getColumns = (): { id: string; title: string; links: FooterLink[] }[] => [
 		links: [
 			{ label: "Vector PDF Export", href: "#capabilities" },
 			{ label: "Microsoft Word DOCX", href: "#capabilities" },
-			{ label: "Semantic ATS Headings", href: "#capabilities" },
+			{ label: "Offer Comp Calculator", href: "#capabilities" },
 			{ label: "Pre-submission Audit", to: "/ats-checker" },
+			{ label: "DipperGo vs. Paid Builders", href: "#comparison-title" },
 		],
 	},
 	{
@@ -60,8 +61,8 @@ const getColumns = (): { id: string; title: string; links: FooterLink[] }[] => [
 			{ label: "Sign in", to: "/auth/login" },
 			{ label: "Get started", to: "/auth/register" },
 			{ label: "ATS & Resume FAQ", href: "#faq" },
+			{ label: "LLM Knowledge Base", href: "/llms.txt" },
 			{ label: "Contact Support", href: "mailto:info@dippergo.com" },
-			{ label: "Privacy & Terms", to: "/auth/login" },
 		],
 	},
 ];

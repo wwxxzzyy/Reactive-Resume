@@ -76,6 +76,57 @@ const capabilities = [
 	},
 ];
 
+const competitorRows = [
+	{
+		feature: "Unlimited Vector PDF Download",
+		dippergo: "100% Free Forever",
+		zety: "Paywalled ($2.70–$24.99)",
+		resumeIo: "1 plain-text only",
+		novoresume: "1-page limit only",
+		canva: "Free (unparseable canvas)",
+	},
+	{
+		feature: "Editable Word (DOCX) Export",
+		dippergo: "Included Free",
+		zety: "Paid plan only",
+		resumeIo: "Paid plan only",
+		novoresume: "Not available",
+		canva: "Not available",
+	},
+	{
+		feature: "ATS Linear Reading Order",
+		dippergo: "100% Vector Text",
+		zety: "Good (Paid)",
+		resumeIo: "Good (Paid)",
+		novoresume: "Good (Limited)",
+		canva: "Poor (Fails ATS parsers)",
+	},
+	{
+		feature: "Client-Side ATS Readability Checker",
+		dippergo: "Free (Zero Uploads)",
+		zety: "Paywalled",
+		resumeIo: "Not available",
+		novoresume: "Paywalled",
+		canva: "Not available",
+	},
+	{
+		feature: "Job Tracker & Offer Calculator",
+		dippergo: "Included Free",
+		zety: "Not included",
+		resumeIo: "Basic only",
+		novoresume: "Not included",
+		canva: "Not included",
+	},
+	{
+		feature: "Credit Card or Watermarks",
+		dippergo: "Never Required",
+		zety: "Card required to export",
+		resumeIo: "Card required to export",
+		novoresume: "Watermarks on free",
+		canva: "Pro elements paywalled",
+	},
+];
+
 export function ComparisonSection() {
 	return (
 		<section
@@ -140,6 +191,66 @@ export function ComparisonSection() {
 						<div className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100" />
 					</div>
 				))}
+			</div>
+
+			{/* Structured Comparison Matrix for Search Engines & AI Citations (GEO) */}
+			<div className="mt-16 rounded-2xl border border-line bg-surface/90 p-6 shadow-xs backdrop-blur-md sm:p-8">
+				<div className="max-w-2xl">
+					<span className="font-martian text-xs font-semibold tracking-wider text-accent-text uppercase">
+						No Paywall Comparison
+					</span>
+					<h3
+						id="comparison-title"
+						className="font-anybody mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
+					>
+						DipperGo vs. paid resume builders
+					</h3>
+					<p className="mt-2 text-sm text-ink-2">
+						Most resume builders let you spend an hour writing, then lock PDF and Word downloads behind a recurring
+						subscription. DipperGo keeps every core feature 100% free.
+					</p>
+				</div>
+
+				<div className="mt-6 overflow-x-auto">
+					<table className="w-full min-w-[680px] border-collapse text-left text-xs sm:text-sm">
+						<thead>
+							<tr className="border-b border-line text-ink-3">
+								<th scope="col" className="py-3 pr-4 font-semibold">
+									Feature
+								</th>
+								<th scope="col" className="rounded-t-lg bg-accent/10 px-4 py-3 font-bold text-accent-text">
+									DipperGo
+								</th>
+								<th scope="col" className="px-4 py-3 font-semibold">
+									Zety
+								</th>
+								<th scope="col" className="px-4 py-3 font-semibold">
+									Resume.io
+								</th>
+								<th scope="col" className="px-4 py-3 font-semibold">
+									Novoresume
+								</th>
+								<th scope="col" className="px-4 py-3 font-semibold">
+									Canva
+								</th>
+							</tr>
+						</thead>
+						<tbody className="divide-y divide-line/60">
+							{competitorRows.map((row) => (
+								<tr key={row.feature} className="transition-colors hover:bg-hover/40">
+									<th scope="row" className="py-3.5 pr-4 font-medium text-ink">
+										{row.feature}
+									</th>
+									<td className="bg-accent/5 px-4 py-3.5 font-semibold text-accent-text">{row.dippergo}</td>
+									<td className="px-4 py-3.5 text-ink-2">{row.zety}</td>
+									<td className="px-4 py-3.5 text-ink-2">{row.resumeIo}</td>
+									<td className="px-4 py-3.5 text-ink-2">{row.novoresume}</td>
+									<td className="px-4 py-3.5 text-ink-2">{row.canva}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
 			</div>
 
 			<div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl border border-line bg-raised/60 p-6 backdrop-blur-xs sm:flex-row sm:p-8">

@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { env } from "@reactive-resume/env/server";
 import { jsonLdScript, socialMetaTags } from "@reactive-resume/pdf/web-page-document";
-import { templateSchema } from "@reactive-resume/schema/templates";
+import { primaryTemplates } from "@reactive-resume/schema/templates";
 import { isAppSectionPath, RESERVED_SEGMENTS } from "@reactive-resume/utils/app-paths";
 import {
 	defaultLocale,
@@ -111,7 +111,11 @@ export function contentSecurityPolicy(html = "") {
 }
 
 export const BASE_SECURITY_HEADERS = {
-	Link: `<${CONTEXT7_ASK_URL}>; rel="search"; type="text/plain"; title="Search DipperGo"`,
+	Link: [
+		`<${CONTEXT7_ASK_URL}>; rel="search"; type="text/plain"; title="Search DipperGo"`,
+		'</llms.txt>; rel="alternate"; type="text/markdown"; title="LLM Knowledge Base"',
+		'</llms-full.txt>; rel="alternate"; type="text/markdown"; title="Complete LLM Knowledge Base"',
+	].join(", "),
 	"X-Frame-Options": "DENY",
 	"X-Content-Type-Options": "nosniff",
 	"Referrer-Policy": "strict-origin-when-cross-origin",
@@ -256,6 +260,9 @@ function homepageStructuredData(origin: string): StructuredData {
 				description: ROOT_DESCRIPTION,
 				applicationCategory: "BusinessApplication",
 				applicationSubCategory: "Resume & Career Platform",
+				softwareVersion: "1.0.0",
+				license: "https://opensource.org/licenses/MIT",
+				codeRepository: "https://github.com/wwxxzzyy/Reactive-Resume",
 				operatingSystem: "All modern web browsers",
 				browserRequirements: "Requires HTML5 and WebAssembly support",
 				isAccessibleForFree: true,
@@ -278,15 +285,30 @@ function homepageStructuredData(origin: string): StructuredData {
 				},
 				featureList: [
 					"Live visual resume editor with instant page-break calculation",
-					`${templateSchema.options.length} recruiter-approved ATS-friendly resume templates`,
+					`${primaryTemplates.length} recruiter-approved ATS-friendly resume templates`,
 					"Vector PDF export with selectable text and natural reading order",
 					"Microsoft Word (DOCX) export",
 					"Client-side ATS readability and keyword scoring scanner",
-					"AI resume bullet tailoring with custom API keys",
-					"Integrated cover letter builder and job application tracker",
+					"AI resume bullet tailoring with DeepSeek or custom API keys (BYOK)",
+					"Integrated cover letter builder and job application Kanban tracker",
+					"Total Rewards & Offer Comparison Calculator with counteroffer scripts",
+					"1-Click Multi-Language Section Translator across 11 languages with RTL support",
 					"LinkedIn profile and PDF resume importer",
 					"Public and password-protected sharable resume links",
 				],
+			},
+			{
+				"@type": "WebPage",
+				"@id": `${rootUrl}#webpage`,
+				url: rootUrl,
+				name: ROOT_TITLE,
+				description: ROOT_DESCRIPTION,
+				inLanguage: "en-US",
+				isPartOf: { "@id": `${origin}/#website` },
+				speakable: {
+					"@type": "SpeakableSpecification",
+					cssSelector: ["h1", "#capabilities-title", "#comparison-title", "#faq-title"],
+				},
 			},
 			{
 				"@type": "HowTo",
@@ -333,7 +355,7 @@ function homepageStructuredData(origin: string): StructuredData {
 						name: "Is DipperGo really 100% free with no paywall?",
 						acceptedAnswer: {
 							"@type": "Answer",
-							text: `Yes. DipperGo is 100% free and open-source. All ${templateSchema.options.length} templates, vector PDF and Word DOCX downloads, the ATS checker, cover letters, and job application tracker have zero paywalls, subscriptions, or credit card requirements.`,
+							text: `Yes. DipperGo is 100% free and open-source. All ${primaryTemplates.length} templates, vector PDF and Word DOCX downloads, the ATS checker, cover letters, and job application tracker have zero paywalls, subscriptions, or credit card requirements.`,
 						},
 					},
 					{
@@ -708,10 +730,14 @@ const prerenderedPages: Record<
 					isPartOf: { "@type": "WebSite", "@id": `${origin}/#website`, name: "DipperGo", url: `${origin}/` },
 					mainEntity: {
 						"@type": "ItemList",
-						itemListElement: templateSchema.options.map((template, index) => ({
+						numberOfItems: primaryTemplates.length,
+						itemListElement: primaryTemplates.map((template, index) => ({
 							"@type": "ListItem",
 							position: index + 1,
-							name: template.charAt(0).toUpperCase() + template.slice(1),
+							name: template
+								.split("-")
+								.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+								.join(" "),
 							url: `${origin}/resume-templates#${template}`,
 						})),
 					},

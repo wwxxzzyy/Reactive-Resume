@@ -9,7 +9,16 @@ vi.mock("@reactive-resume/api/features/resume/web-page", () => ({
 	],
 }));
 
-const { handlePagesSitemap, handleResumesSitemap, handleLlms, handleLlmsFull } = await import("./seo");
+const { handlePagesSitemap, handleResumesSitemap, handleLlms, handleLlmsFull, handleRobots } = await import("./seo");
+
+it("allows major generative search engine crawlers and advertises llms feeds in robots.txt", async () => {
+	const text = await handleRobots().text();
+	expect(text).toContain("User-agent: OAI-SearchBot");
+	expect(text).toContain("User-agent: Claude-SearchBot");
+	expect(text).toContain("User-agent: PerplexityBot");
+	expect(text).toContain("llms: https://rxresu.me/llms.txt");
+	expect(text).toContain("llms-full: https://rxresu.me/llms-full.txt");
+});
 
 it("lists each indexed resume at its canonical address: the primary at /<username>", async () => {
 	const xml = await (await handleResumesSitemap(1)).text();
