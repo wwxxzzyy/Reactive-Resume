@@ -17,6 +17,9 @@ import { renderToString } from "react-dom/server";
 import { isRTL, supportedLocales } from "@reactive-resume/utils/locale";
 import { Homepage } from "./page";
 import { AtsCheckerPage } from "@/features/ats-checker/page";
+import { COMPETITOR_COMPARISONS } from "@/features/compare/data";
+import { CompetitorComparisonPage } from "@/features/compare/page";
+import { RESUME_ROLE_EXAMPLES } from "@/features/examples/data";
 import { ResumeExamplesPage } from "@/features/examples/page";
 import { TemplateGallery } from "@/features/templates/gallery";
 import { ThemeProvider } from "@/features/theme/provider";
@@ -29,7 +32,51 @@ export const locales = supportedLocales;
 // Matches the root route's icon defaults (routes/__root.tsx), which the marketing header's icons inherit.
 const iconContextValue: IconProps = { size: 16, weight: "regular" };
 
-const pages = {
+type PrerenderPageEntry = {
+	path: string;
+	meta: () => { title: string; description: string };
+	render: () => ReactNode;
+};
+
+const rolePages = Object.fromEntries(
+	RESUME_ROLE_EXAMPLES.map((role): [string, PrerenderPageEntry] => [
+		`resume-examples/${role.id}`,
+		{
+			path: `/resume-examples/${role.id}`,
+			meta: () => ({
+				title: `${role.shortTitle} ATS Resume Example, Keywords & Free Template | DipperGo`,
+				description: `Free ${role.shortTitle} ATS resume example (${role.salaryRange}). Proven STAR bullets, top ATS keywords (${role.keywords.slice(0, 5).join(", ")}), and free vector PDF & Word DOCX export.`,
+			}),
+			render: () => (
+				<>
+					<Header />
+					<ResumeExamplesPage initialRoleId={role.id} />
+				</>
+			),
+		},
+	]),
+);
+
+const competitorPages = Object.fromEntries(
+	COMPETITOR_COMPARISONS.map((comparison): [string, PrerenderPageEntry] => [
+		`vs/${comparison.slug}`,
+		{
+			path: `/vs/${comparison.slug}`,
+			meta: () => ({
+				title: comparison.metaTitle,
+				description: comparison.metaDescription,
+			}),
+			render: () => (
+				<>
+					<Header />
+					<CompetitorComparisonPage comparison={comparison} />
+				</>
+			),
+		},
+	]),
+);
+
+const pages: Record<string, PrerenderPageEntry> = {
 	home: { path: "/", meta: getHomepageMeta, render: () => <Homepage /> },
 	"resume-templates": {
 		path: "/resume-templates",
@@ -62,16 +109,16 @@ const pages = {
 			</>
 		),
 	},
-} satisfies Record<
-	string,
-	{ path: string; meta: () => { title: string; description: string }; render: () => ReactNode }
->;
+	...rolePages,
+	...competitorPages,
+};
 
-type PrerenderedPage = keyof typeof pages;
-export const prerenderedPages = Object.keys(pages) as PrerenderedPage[];
+type PrerenderedPage = string;
+export const prerenderedPages = Object.keys(pages);
 
 export async function renderPage(name: PrerenderedPage, locale: Locale) {
 	const page = pages[name];
+	if (!page) throw new Error(`Unknown prerendered page: ${name}`);
 	const { messages } = await getLocaleMessages(locale);
 	i18n.loadAndActivate({ locale, messages });
 

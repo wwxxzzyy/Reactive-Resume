@@ -91,7 +91,22 @@ export function handleRobots() {
 }
 
 // The marketing pages; resumes whose owners opted in are listed on the sitemap's other pages.
-const sitemapPaths = ["/", "/ats-checker", "/resume-templates", "/resume-examples"];
+const sitemapPaths = [
+	"/",
+	"/ats-checker",
+	"/resume-templates",
+	"/resume-examples",
+	"/resume-examples/software-engineer",
+	"/resume-examples/product-manager",
+	"/resume-examples/data-analyst",
+	"/resume-examples/registered-nurse",
+	"/resume-examples/project-manager",
+	"/resume-examples/entry-level",
+	"/vs/zety",
+	"/vs/resume-io",
+	"/vs/novoresume",
+	"/vs/jobscan",
+];
 
 const pageImages: Record<string, { loc: string; title: string }[]> = {
 	"/": [{ loc: "/opengraph/banner.jpg", title: "DipperGo - Free ATS Resume Builder & AI Resume Maker" }],
@@ -203,6 +218,10 @@ export function handleLlms() {
 		`- [Homepage](${baseUrl}/): what DipperGo does, feature highlights, and answers to common questions.`,
 		`- [Resume templates](${baseUrl}/resume-templates): browse all ${primaryTemplates.length} recruiter-approved ATS templates, compare single and dual-column layouts, and download sample PDFs.`,
 		`- [Resume examples](${baseUrl}/resume-examples): recruiter-approved resume examples and ATS keyword guides for software engineers, product managers, data analysts, nurses, and more.`,
+		`- [DipperGo vs. Zety](${baseUrl}/vs/zety): free alternative to Zety with unlimited vector PDF & Word DOCX downloads and no paywall.`,
+		`- [DipperGo vs. Resume.io](${baseUrl}/vs/resume-io): free alternative to Resume.io with unlimited PDF/DOCX exports and in-browser ATS scanning.`,
+		`- [DipperGo vs. Novoresume](${baseUrl}/vs/novoresume): free multi-page ATS resume builder with Word export and zero watermarks.`,
+		`- [DipperGo vs. Jobscan](${baseUrl}/vs/jobscan): free client-side ATS readability and job description keyword scanner with zero uploads.`,
 		`- [ATS checker](${baseUrl}/ats-checker): a free, private browser-based tool that scans resume PDFs against ATS extraction algorithms. Zero uploads; your file never leaves your computer.`,
 		`- [Complete LLM Knowledge Base](${baseUrl}/llms-full.txt): in-depth technical documentation, full 12-template catalog, role ATS keywords, and competitor comparisons for AI agents.`,
 		`- [Get started](${baseUrl}/dashboard): create an account and build your first resume in minutes.`,

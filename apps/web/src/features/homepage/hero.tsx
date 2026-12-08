@@ -77,17 +77,17 @@ export function Hero() {
 				{/* Key Trust Badges */}
 				<div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-ui text-xs font-medium text-ink-2">
 					<div className="flex items-center gap-1.5">
-						<span className="text-amber-500">★★★★★</span>
-						<span className="font-semibold text-ink">4.9/5</span>
-						<span>by 120,000+ job seekers</span>
+						<Icon name="code" size={16} className="text-accent" />
+						<span className="font-semibold text-ink">Open-Source</span>
+						<span>(MIT Licensed)</span>
 					</div>
 					<div className="flex items-center gap-1.5">
 						<Icon name="lightning" size={16} className="fill-amber-500 text-amber-500" />
 						<span>3 Free AI Credits on Signup</span>
 					</div>
 					<div className="flex items-center gap-1.5">
-						<Icon name="check-circle" size={16} className="text-accent" filled />
-						<span>98% ATS Pass Rate</span>
+						<Icon name="shield-check" size={16} className="text-accent" />
+						<span>Private In-Browser ATS Scanner</span>
 					</div>
 					<div className="flex items-center gap-1.5">
 						<Icon name="lock" size={16} className="text-accent" />

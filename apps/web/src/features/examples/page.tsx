@@ -10,9 +10,14 @@ import { CtaLink, Doodle, labelClass } from "@/features/homepage/ui";
 
 const linkClass = "text-accent-text underline underline-offset-4 transition-colors hover:text-accent-hover";
 
-export function ResumeExamplesPage() {
-	const [activeRoleId, setActiveRoleId] = useState<string>("software-engineer");
-	const role = RESUME_ROLE_EXAMPLES.find((r) => r.id === activeRoleId) ?? RESUME_ROLE_EXAMPLES[0];
+type ResumeExamplesPageProps = {
+	initialRoleId?: string;
+};
+
+export function ResumeExamplesPage({ initialRoleId }: ResumeExamplesPageProps = {}) {
+	const [activeRoleId, setActiveRoleId] = useState<string>(initialRoleId ?? "software-engineer");
+	const selectedId = initialRoleId ?? activeRoleId;
+	const role = RESUME_ROLE_EXAMPLES.find((r) => r.id === selectedId) ?? RESUME_ROLE_EXAMPLES[0];
 	if (!role) return null;
 
 	return (
@@ -36,7 +41,7 @@ export function ResumeExamplesPage() {
 						</div>
 
 						<h1 className="font-anybody mt-4 text-[clamp(36px,5.5vw,72px)] leading-[1.05] font-light tracking-[-.03em] text-balance">
-							Free ATS resume examples by job role.
+							{initialRoleId ? `${role.title} ATS resume example.` : "Free ATS resume examples by job role."}
 						</h1>
 
 						<p className="mt-5 max-w-2xl font-display text-[clamp(17px,1.4vw,21px)] leading-normal text-pretty text-ink-2">
@@ -57,11 +62,12 @@ export function ResumeExamplesPage() {
 						<h2 className={cn(labelClass, "text-ink-3")}>Select your profession</h2>
 						<div className="flex flex-wrap items-center gap-2">
 							{RESUME_ROLE_EXAMPLES.map((r) => {
-								const active = r.id === activeRoleId;
+								const active = r.id === role.id;
 								return (
-									<button
+									<Link
 										key={r.id}
-										type="button"
+										to="/resume-examples/$role"
+										params={{ role: r.id }}
 										onClick={() => setActiveRoleId(r.id)}
 										className={cn(
 											"flex h-9 cursor-pointer items-center gap-2 rounded-lg border px-3.5 text-xs font-semibold transition-all",
@@ -71,7 +77,7 @@ export function ResumeExamplesPage() {
 										)}
 									>
 										<span>{r.shortTitle}</span>
-									</button>
+									</Link>
 								);
 							})}
 						</div>
@@ -269,16 +275,13 @@ export function ResumeExamplesPage() {
 
 									<div className="mt-4 flex items-center justify-between border-t border-line/60 pt-3 text-xs">
 										<span className="text-ink-3">Template: {item.templateName}</span>
-										<button
-											type="button"
-											onClick={() => {
-												setActiveRoleId(item.id);
-												window.scrollTo({ top: 0, behavior: "smooth" });
-											}}
-											className="cursor-pointer font-semibold text-accent-text hover:underline"
+										<Link
+											to="/resume-examples/$role"
+											params={{ role: item.id }}
+											className="font-semibold text-accent-text hover:underline"
 										>
-											View bullets →
-										</button>
+											Full example →
+										</Link>
 									</div>
 								</article>
 							))}

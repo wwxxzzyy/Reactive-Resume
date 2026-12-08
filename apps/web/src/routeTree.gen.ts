@@ -17,6 +17,8 @@ import { Route as HomeIndexRouteImport } from "./routes/_home/index";
 import { Route as HomeAtsCheckerRouteImport } from "./routes/_home/ats-checker";
 import { Route as HomeResumeTemplatesRouteImport } from "./routes/_home/resume-templates";
 import { Route as HomeResumeExamplesRouteImport } from "./routes/_home/resume-examples";
+import { Route as HomeResumeExamplesRoleRouteImport } from "./routes/_home/resume-examples_.$role";
+import { Route as HomeVsCompetitorRouteImport } from "./routes/_home/vs.$competitor";
 import { Route as AdminIndexRouteImport } from "./routes/admin/index";
 import { Route as AgentIndexRouteImport } from "./routes/agent/index";
 import { Route as AgentThreadIdRouteImport } from "./routes/agent/$threadId";
@@ -97,6 +99,16 @@ const HomeResumeTemplatesRoute = HomeResumeTemplatesRouteImport.update({
 const HomeResumeExamplesRoute = HomeResumeExamplesRouteImport.update({
   id: "/resume-examples",
   path: "/resume-examples",
+  getParentRoute: () => HomeRouteRoute,
+} as any);
+const HomeResumeExamplesRoleRoute = HomeResumeExamplesRoleRouteImport.update({
+  id: "/resume-examples_/$role",
+  path: "/resume-examples/$role",
+  getParentRoute: () => HomeRouteRoute,
+} as any);
+const HomeVsCompetitorRoute = HomeVsCompetitorRouteImport.update({
+  id: "/vs/$competitor",
+  path: "/vs/$competitor",
   getParentRoute: () => HomeRouteRoute,
 } as any);
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -331,6 +343,8 @@ export interface FileRoutesByFullPath {
   "/ats-checker": typeof HomeAtsCheckerRoute;
   "/resume-templates": typeof HomeResumeTemplatesRoute;
   "/resume-examples": typeof HomeResumeExamplesRoute;
+  "/resume-examples/$role": typeof HomeResumeExamplesRoleRoute;
+  "/vs/$competitor": typeof HomeVsCompetitorRoute;
   "/agent/$threadId": typeof AgentThreadIdRoute;
   "/agent/new": typeof AgentNewRoute;
   "/auth/consent": typeof AuthConsentRoute;
@@ -374,6 +388,8 @@ export interface FileRoutesByTo {
   "/ats-checker": typeof HomeAtsCheckerRoute;
   "/resume-templates": typeof HomeResumeTemplatesRoute;
   "/resume-examples": typeof HomeResumeExamplesRoute;
+  "/resume-examples/$role": typeof HomeResumeExamplesRoleRoute;
+  "/vs/$competitor": typeof HomeVsCompetitorRoute;
   "/agent/$threadId": typeof AgentThreadIdRoute;
   "/agent/new": typeof AgentNewRoute;
   "/auth/consent": typeof AuthConsentRoute;
@@ -426,6 +442,8 @@ export interface FileRoutesById {
   "/_home/ats-checker": typeof HomeAtsCheckerRoute;
   "/_home/resume-templates": typeof HomeResumeTemplatesRoute;
   "/_home/resume-examples": typeof HomeResumeExamplesRoute;
+  "/_home/resume-examples_/$role": typeof HomeResumeExamplesRoleRoute;
+  "/_home/vs/$competitor": typeof HomeVsCompetitorRoute;
   "/agent/$threadId": typeof AgentThreadIdRoute;
   "/agent/new": typeof AgentNewRoute;
   "/auth/consent": typeof AuthConsentRoute;
@@ -478,6 +496,9 @@ export interface FileRouteTypes {
     | "/dashboard/settings"
     | "/ats-checker"
     | "/resume-templates"
+    | "/resume-examples"
+    | "/resume-examples/$role"
+    | "/vs/$competitor"
     | "/agent/$threadId"
     | "/agent/new"
     | "/auth/consent"
@@ -520,6 +541,9 @@ export interface FileRouteTypes {
   to:
     | "/ats-checker"
     | "/resume-templates"
+    | "/resume-examples"
+    | "/resume-examples/$role"
+    | "/vs/$competitor"
     | "/agent/$threadId"
     | "/agent/new"
     | "/auth/consent"
@@ -677,6 +701,20 @@ declare module "@tanstack/react-router" {
       path: "/resume-examples";
       fullPath: "/resume-examples";
       preLoaderRoute: typeof HomeResumeExamplesRouteImport;
+      parentRoute: typeof HomeRouteRoute;
+    };
+    "/_home/resume-examples_/$role": {
+      id: "/_home/resume-examples_/$role";
+      path: "/resume-examples/$role";
+      fullPath: "/resume-examples/$role";
+      preLoaderRoute: typeof HomeResumeExamplesRoleRouteImport;
+      parentRoute: typeof HomeRouteRoute;
+    };
+    "/_home/vs/$competitor": {
+      id: "/_home/vs/$competitor";
+      path: "/vs/$competitor";
+      fullPath: "/vs/$competitor";
+      preLoaderRoute: typeof HomeVsCompetitorRouteImport;
       parentRoute: typeof HomeRouteRoute;
     };
     "/admin/": {
@@ -973,6 +1011,8 @@ interface HomeRouteRouteChildren {
   HomeAtsCheckerRoute: typeof HomeAtsCheckerRoute;
   HomeResumeTemplatesRoute: typeof HomeResumeTemplatesRoute;
   HomeResumeExamplesRoute: typeof HomeResumeExamplesRoute;
+  HomeResumeExamplesRoleRoute: typeof HomeResumeExamplesRoleRoute;
+  HomeVsCompetitorRoute: typeof HomeVsCompetitorRoute;
   HomeIndexRoute: typeof HomeIndexRoute;
 }
 
@@ -980,6 +1020,8 @@ const HomeRouteRouteChildren: HomeRouteRouteChildren = {
   HomeAtsCheckerRoute: HomeAtsCheckerRoute,
   HomeResumeTemplatesRoute: HomeResumeTemplatesRoute,
   HomeResumeExamplesRoute: HomeResumeExamplesRoute,
+  HomeResumeExamplesRoleRoute: HomeResumeExamplesRoleRoute,
+  HomeVsCompetitorRoute: HomeVsCompetitorRoute,
   HomeIndexRoute: HomeIndexRoute,
 };
 

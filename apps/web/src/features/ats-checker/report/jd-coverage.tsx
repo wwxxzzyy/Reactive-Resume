@@ -1,6 +1,9 @@
 import type { JdMatchReport } from "@reactive-resume/resume/ats-pdf";
 import { Trans } from "@lingui/react/macro";
+import { Link } from "@tanstack/react-router";
 import { Badge } from "@reactive-resume/ui/components/badge";
+import { Button } from "@reactive-resume/ui/components/button";
+import { Icon } from "@reactive-resume/ui/components/icon";
 
 type JdCoverageProps = {
 	jd: JdMatchReport;
@@ -52,6 +55,40 @@ export function JdCoverage({ jd }: JdCoverageProps) {
 								{term.term}
 							</Badge>
 						))}
+					</div>
+
+					<div className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3">
+						<div className="flex items-start gap-2">
+							<Icon name="sparkle" size={16} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
+							<div className="space-y-1.5">
+								<p className="text-xs font-semibold text-ink">
+									<Trans>Missing {missing.length} target keywords? Auto-tailor your resume in 1 click.</Trans>
+								</p>
+								<p className="text-[11px] leading-relaxed text-ink-2">
+									<Trans>
+										Import your resume into DipperGo and let AI weave missing requirements into your bullets naturally.
+										Includes 3 free AI credits on signup — pay-as-you-go packs from $4.99, no subscription.
+									</Trans>
+								</p>
+								<div className="flex flex-wrap items-center gap-2 pt-1">
+									<Button
+										variant="primary"
+										size="sm"
+										nativeButton={false}
+										render={<Link to="/auth/register" />}
+										className="h-7 px-2.5 text-[11px]"
+									>
+										<Trans>Auto-Tailor with AI →</Trans>
+									</Button>
+									<a
+										href="/#ai-credits"
+										className="text-[11px] font-medium text-accent-text underline-offset-4 hover:underline"
+									>
+										<Trans>See pay-as-you-go packs</Trans>
+									</a>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
 			)}

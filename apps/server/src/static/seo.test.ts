@@ -61,9 +61,17 @@ describe("localized sitemap", () => {
 		const locations = entries.map((entry) => entry.loc);
 
 		expect(response.headers.get("Content-Type")).toBe("application/xml; charset=UTF-8");
-		expect(entries).toHaveLength(4 * supportedLocales.length);
+		expect(entries).toHaveLength(14 * supportedLocales.length);
 		expect(new Set(locations).size).toBe(entries.length);
-		for (const path of ["/", "/ats-checker", "/resume-templates", "/resume-examples"]) {
+		for (const path of [
+			"/",
+			"/ats-checker",
+			"/resume-templates",
+			"/resume-examples",
+			"/resume-examples/software-engineer",
+			"/vs/zety",
+			"/vs/jobscan",
+		]) {
 			const base = `https://rxresu.me${path}`;
 			expect(locations).toContain(base);
 			const group = entries.filter((entry) => entry.loc?.split("?")[0] === base);

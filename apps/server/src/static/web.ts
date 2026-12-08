@@ -42,7 +42,83 @@ const prerenderRoot = `${staticRoot}-prerender`;
  * Without an entry here the fallback below returns 404 for the path in production — the dev Vite
  * server serves the shell for anything, so this failure only ever shows up once deployed.
  */
-const indexableAppPaths = new Set(["/ats-checker", "/resume-templates", "/resume-examples"]);
+const ROLE_EXAMPLE_PATHS = [
+	{
+		slug: "software-engineer",
+		shortTitle: "Software Engineer",
+		salaryRange: "$115,000 – $170,000",
+		keywords: "TypeScript, React, Node.js, Python, Docker, AWS",
+	},
+	{
+		slug: "product-manager",
+		shortTitle: "Product Manager",
+		salaryRange: "$125,000 – $180,000",
+		keywords: "Product Roadmap, A/B Testing, User Research, Agile, OKRs",
+	},
+	{
+		slug: "data-analyst",
+		shortTitle: "Data Analyst",
+		salaryRange: "$85,000 – $130,000",
+		keywords: "SQL, Python, Tableau, Power BI, ETL Pipelines",
+	},
+	{
+		slug: "registered-nurse",
+		shortTitle: "Registered Nurse",
+		salaryRange: "$80,000 – $120,000",
+		keywords: "Patient Care, BLS/ACLS, Epic EHR, Triage, HIPAA",
+	},
+	{
+		slug: "project-manager",
+		shortTitle: "Project Manager",
+		salaryRange: "$95,000 – $145,000",
+		keywords: "PMP Certified, Risk Management, Budget Control, Agile, Jira",
+	},
+	{
+		slug: "entry-level",
+		shortTitle: "Entry-Level / Graduate",
+		salaryRange: "$55,000 – $85,000",
+		keywords: "Coursework, Academic Projects, Internship, Research, Leadership",
+	},
+] as const;
+
+const COMPETITOR_VS_PATHS = [
+	{
+		slug: "zety",
+		name: "Zety",
+		title: "DipperGo vs. Zety: Free Resume Builder Alternative (No Paywall) | DipperGo",
+		description:
+			"Tired of Zety charging $2.70–$24.99 after you finish writing? Switch to DipperGo for unlimited free vector PDF & Word DOCX downloads, 12 ATS templates, and a free ATS scanner.",
+	},
+	{
+		slug: "resume-io",
+		name: "Resume.io",
+		title: "DipperGo vs. Resume.io: 100% Free ATS Resume Builder | DipperGo",
+		description:
+			"Compare DipperGo vs. Resume.io. Get unlimited vector PDF & Word DOCX downloads, client-side ATS scanning, and 12 recruiter-approved templates with zero recurring subscriptions.",
+	},
+	{
+		slug: "novoresume",
+		name: "Novoresume",
+		title: "DipperGo vs. Novoresume: Free Multi-Page ATS Resume Builder | DipperGo",
+		description:
+			"Compare DipperGo vs. Novoresume. Build multi-page ATS resumes with Word DOCX export, zero watermarks, and free ATS keyword scanning — no $19.99/month subscription.",
+	},
+	{
+		slug: "jobscan",
+		name: "Jobscan",
+		title: "DipperGo vs. Jobscan: Free ATS Resume Checker & Keyword Scanner | DipperGo",
+		description:
+			"Compare DipperGo vs. Jobscan. Scan unlimited resume PDFs against job descriptions locally in your browser with zero uploads and no $49.95/month subscription.",
+	},
+] as const;
+
+const indexableAppPaths = new Set([
+	"/ats-checker",
+	"/resume-templates",
+	"/resume-examples",
+	...ROLE_EXAMPLE_PATHS.map((role) => `/resume-examples/${role.slug}`),
+	...COMPETITOR_VS_PATHS.map((competitor) => `/vs/${competitor.slug}`),
+]);
 const reservedPublicResumeSegments = new Set<string>(RESERVED_SEGMENTS);
 
 function isAssetPath(pathname: string): boolean {
@@ -780,6 +856,82 @@ const prerenderedPages: Record<
 		image: "/opengraph/banner.jpg",
 		structuredData: resumeExamplesStructuredData,
 	},
+	...Object.fromEntries(
+		ROLE_EXAMPLE_PATHS.map((role) => [
+			`/resume-examples/${role.slug}`,
+			{
+				name: `resume-examples/${role.slug}`,
+				meta: {
+					title: `${role.shortTitle} ATS Resume Example, Keywords & Free Template | DipperGo`,
+					description: `Free ${role.shortTitle} ATS resume example (${role.salaryRange}). Proven STAR bullets, top ATS keywords (${role.keywords}), and free vector PDF & Word DOCX export.`,
+				},
+				image: "/opengraph/banner.jpg",
+				structuredData: (origin: string): StructuredData => ({
+					"@context": "https://schema.org",
+					"@graph": [
+						organization(origin),
+						{
+							"@type": "BreadcrumbList",
+							itemListElement: [
+								{ "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+								{ "@type": "ListItem", position: 2, name: "Resume Examples", item: `${origin}/resume-examples` },
+								{
+									"@type": "ListItem",
+									position: 3,
+									name: `${role.shortTitle} Resume Example`,
+									item: `${origin}/resume-examples/${role.slug}`,
+								},
+							],
+						},
+						{
+							"@type": "Article",
+							headline: `${role.shortTitle} ATS Resume Example & Keywords Guide`,
+							description: `Free ${role.shortTitle} ATS resume example (${role.salaryRange}) with recruiter-approved STAR bullets and ATS keywords (${role.keywords}).`,
+							url: `${origin}/resume-examples/${role.slug}`,
+							author: { "@id": `${origin}/#organization` },
+							publisher: { "@id": `${origin}/#organization` },
+							inLanguage: "en-US",
+						},
+					],
+				}),
+			},
+		]),
+	),
+	...Object.fromEntries(
+		COMPETITOR_VS_PATHS.map((competitor) => [
+			`/vs/${competitor.slug}`,
+			{
+				name: `vs/${competitor.slug}`,
+				meta: { title: competitor.title, description: competitor.description },
+				image: "/opengraph/banner.jpg",
+				structuredData: (origin: string): StructuredData => ({
+					"@context": "https://schema.org",
+					"@graph": [
+						organization(origin),
+						{
+							"@type": "BreadcrumbList",
+							itemListElement: [
+								{ "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+								{
+									"@type": "ListItem",
+									position: 2,
+									name: `DipperGo vs. ${competitor.name}`,
+									item: `${origin}/vs/${competitor.slug}`,
+								},
+							],
+						},
+						{
+							"@type": "WebPage",
+							name: competitor.title,
+							description: competitor.description,
+							url: `${origin}/vs/${competitor.slug}`,
+							isPartOf: { "@type": "WebSite", "@id": `${origin}/#website`, name: "DipperGo", url: `${origin}/` },
+						},
+					],
+				}),
+			},
+		]),
+	),
 };
 
 export type ReadWebFile = (path: string) => Promise<string>;

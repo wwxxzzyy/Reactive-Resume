@@ -19,7 +19,7 @@ const CREDIT_PACKS = [
 			"All 12 recruiter-approved ATS templates",
 			"Vector PDF & Word (.docx) downloads",
 			"3 Free AI welcome credits on registration",
-			"Bring Your Own Key (BYOK) for $0 unlimited AI",
+			"Optional BYOK API key support",
 			"Live JD keyword matcher & ATS score dial",
 			"1-Click page squeezer (auto-fit overflow)",
 			"Full Kanban job application tracker",
@@ -124,13 +124,12 @@ export function AiPricingSection() {
 					id="ai-pricing-title"
 					className="font-anybody mt-4 max-w-3xl text-[clamp(34px,5vw,60px)] leading-[1.08] font-light tracking-[-.03em] text-balance text-ink"
 				>
-					Pay only when you apply. Say goodbye to monthly fees.
+					Auto-tailor your resume to any job posting — pay only when you apply.
 				</h2>
 
 				<p className="mt-4 max-w-2xl font-display text-lg text-ink-2">
-					Traditional resume builders trap you in $29/month auto-renewing subscriptions. DipperGo provides a 100% free
-					core builder with unlimited templates. When you want AI to tailor your resume, buy tiny credit packs that
-					never expire.
+					The core builder, 12 ATS templates, and PDF/Word downloads are 100% free. When you want 1-click AI job
+					tailoring, missing-keyword rewrites, and targeted cover letters, grab a one-time pack that never expires.
 				</p>
 			</div>
 
