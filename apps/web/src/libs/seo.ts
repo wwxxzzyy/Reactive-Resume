@@ -22,9 +22,9 @@ export const serializeJsonLd = (data: Record<string, unknown>) =>
 
 /** The homepage's title and description in the active locale. The prerendered page and the route share them. */
 export const getHomepageMeta = () => ({
-	title: `Free ATS Resume Builder (No Paywall, No Credit Card) | ${appName}`,
+	title: `Free ATS Resume Checker & 12 Free ATS Resume Templates | ${appName}`,
 	description:
-		"100% free open-source ATS resume builder. No paywalls, subscriptions, or credit card required. 12 ATS templates, live keyword score, AI tailoring, and free vector PDF & Word DOCX downloads.",
+		"Free online ATS resume checker and 12 recruiter-approved ATS resume & CV templates. Scan your PDF privately in your browser, fix parsing issues, and download vector PDF or Word DOCX with zero paywalls.",
 });
 
 /** The ATS checker's title and description in the active locale. The prerendered page and the route share them. */
@@ -35,9 +35,9 @@ export const getAtsCheckerMeta = () => ({
 });
 
 export const getTemplatesMeta = () => ({
-	title: `12 Best Free ATS Resume Templates (Word & PDF, No Paywall) | ${appName}`,
+	title: `12 Best Free ATS Resume & CV Templates (Word & PDF, No Paywall) | ${appName}`,
 	description:
-		"Recruiter-approved ATS resume templates. 100% free vector PDF & Word DOCX downloads with no subscription, hidden paywalls, or forced watermarks.",
+		"Recruiter-approved free ATS resume and CV templates. 100% free vector PDF & Word DOCX downloads with no subscription, hidden paywalls, or forced watermarks.",
 });
 
 export const getResumeExamplesMeta = () => ({

@@ -245,15 +245,15 @@ function htmlResponse(html: string, headers: Record<string, string>, template = 
 
 // The English copy, for a build without prerendered pages; a prerendered page carries its own locale's title and
 // description, and the social cards reuse them.
-const ROOT_TITLE = "Free ATS Resume Builder (No Paywall, No Credit Card) | DipperGo";
+const ROOT_TITLE = "Free ATS Resume Checker & 12 Free ATS Resume Templates | DipperGo";
 const ROOT_DESCRIPTION =
-	"100% free open-source ATS resume builder. No paywalls, subscriptions, or credit card required. 12 ATS templates, live keyword score, AI tailoring, and free vector PDF & Word DOCX downloads.";
+	"Free online ATS resume checker and 12 recruiter-approved ATS resume & CV templates. Scan your PDF privately in your browser, fix parsing issues, and download vector PDF or Word DOCX with zero paywalls.";
 const ATS_CHECKER_TITLE = "Free ATS Resume Checker & Scanner (No Paywall, Online Score) | DipperGo";
 const ATS_CHECKER_DESCRIPTION =
 	"100% free ATS resume checker. Scan your resume PDF against recruiter algorithms directly in your browser. Zero uploads, no account or credit card needed.";
-const TEMPLATES_TITLE = "12 Best Free ATS Resume Templates (Word & PDF, No Paywall) | DipperGo";
+const TEMPLATES_TITLE = "12 Best Free ATS Resume & CV Templates (Word & PDF, No Paywall) | DipperGo";
 const TEMPLATES_DESCRIPTION =
-	"Recruiter-approved ATS resume templates. 100% free vector PDF & Word DOCX downloads with no subscription, hidden paywalls, or forced watermarks.";
+	"Recruiter-approved free ATS resume and CV templates. 100% free vector PDF & Word DOCX downloads with no subscription, hidden paywalls, or forced watermarks.";
 const EXAMPLES_TITLE = "Free ATS Resume Examples & Templates by Role (2026) | DipperGo";
 const EXAMPLES_DESCRIPTION =
 	"Recruiter-approved ATS resume examples for software engineers, product managers, data analysts, nurses, and more. Free ATS keywords, bullet points, and PDF downloads.";

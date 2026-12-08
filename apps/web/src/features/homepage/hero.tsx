@@ -1,11 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { SCENE } from "./scroll";
-import { CtaLink } from "./ui";
 
 /** The four lines of the headline; the footer repeats them. */
 export const getHeadline = () =>
-	["A free, recruiter-approved", "resume builder", "built for", "modern job seekers."] as const;
+	["Free ATS resume checker", "& recruiter-approved", "ATS templates for", "modern job seekers."] as const;
 
 export function Hero() {
 	return (
@@ -19,9 +18,9 @@ export function Hero() {
 				{/* Top badge */}
 				<div className="inline-flex items-center gap-2 rounded-full border border-line bg-raised/80 px-3.5 py-1.5 text-xs font-semibold text-ink shadow-sm backdrop-blur-sm">
 					<span className="flex size-2 animate-pulse rounded-full bg-accent" />
-					<span className="font-martian text-ink-2">The Recruiter-Approved Resume Builder</span>
+					<span className="font-martian text-ink-2">Free ATS Resume Checker &amp; Templates</span>
 					<span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent-text">
-						100% Free Forever
+						No Paywall · No Login to Scan
 					</span>
 				</div>
 
@@ -30,20 +29,34 @@ export function Hero() {
 					id="hero-title"
 					className="font-anybody mt-6 max-w-4xl text-[clamp(40px,6.2vw,82px)] leading-[1.04] font-light tracking-[-.03em] text-balance text-ink"
 				>
-					Land more interviews with an <em className="font-display font-normal text-accent-text italic">ATS-proof</em>{" "}
-					resume.
+					Free <em className="font-display font-normal text-accent-text italic">ATS Resume Checker</em> &amp;
+					Recruiter-Approved Templates.
 				</h1>
 
 				{/* Subheadline */}
 				<p className="mt-6 max-w-2xl font-display text-[clamp(17px,1.4vw,21px)] leading-relaxed text-pretty text-ink-2">
-					Build a recruiter-approved resume that beats automated ATS filters. Engineered with targeted JD keyword
-					matching, smart 1-page auto-fit, vector SVG QR codes, and a side-by-side offer comparison calculator. 100%
-					free forever, zero paywalls.
+					Scan your resume PDF privately in your browser to catch ATS parsing errors and missing job-description
+					keywords — or download 12 free ATS-compliant resume &amp; CV templates in vector PDF and Word DOCX. 100% free,
+					zero paywalls.
 				</p>
 
 				{/* CTAs */}
 				<div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-					<CtaLink size="hero" />
+					<Link
+						to="/ats-checker"
+						className="inline-flex h-[54px] shrink-0 items-center gap-2.5 rounded-sm bg-accent px-6 font-ui text-base font-semibold text-on-accent shadow-e2 transition-[background-color,transform] duration-[160ms] ease-out-strong hover:bg-accent-hover motion-safe:active:[transform:scale(.97)]"
+					>
+						<Icon name="magnifying-glass" size={18} />
+						<span>Scan Your Resume Free</span>
+						<Icon name="arrow-right" size={18} />
+					</Link>
+					<Link
+						to="/resume-templates"
+						className="inline-flex h-[54px] items-center gap-2 rounded-sm border border-line-2 bg-raised px-6 font-ui text-base font-semibold text-ink shadow-sm transition-all hover:border-ink/20 hover:bg-hover"
+					>
+						<span>Browse 12 Free ATS Templates</span>
+						<Icon name="arrow-right" size={18} />
+					</Link>
 					<a
 						href="#ai-credits"
 						className="inline-flex h-[54px] items-center gap-2 rounded-sm border border-amber-500/30 bg-amber-500/10 px-5 font-ui text-base font-semibold text-amber-700 shadow-sm transition-all hover:border-amber-500/50 hover:bg-amber-500/15 dark:text-amber-300"
@@ -51,26 +64,16 @@ export function Hero() {
 						<Icon name="lightning" size={18} className="fill-amber-500 text-amber-500" />
 						<span>AI Credit Packs (No Sub)</span>
 					</a>
-					<a
-						href="#templates"
-						className="inline-flex h-[54px] items-center gap-2 rounded-sm border border-line-2 bg-raised px-6 font-ui text-base font-semibold text-ink shadow-sm transition-all hover:border-ink/20 hover:bg-hover"
-					>
-						<span>Explore 12 ATS Templates</span>
-						<Icon name="arrow-down" size={18} />
-					</a>
-					<Link
-						to="/ats-checker"
-						className="inline-flex h-[54px] items-center gap-2 rounded-sm border border-line-2 bg-raised px-5 font-ui text-base font-semibold text-ink shadow-sm transition-all hover:border-ink/20 hover:bg-hover"
-					>
-						<Icon name="magnifying-glass" size={18} className="text-accent-text" />
-						<span>Free ATS Checker</span>
-					</Link>
 				</div>
 
 				<p className="mt-3.5 font-ui text-xs text-ink-3 sm:text-sm">
-					Already have a resume?{" "}
-					<Link to="/auth/login" className="font-semibold text-accent-text underline-offset-4 hover:underline">
-						Sign in to your account →
+					Want to edit or fix your resume?{" "}
+					<Link to="/auth/register" className="font-semibold text-accent-text underline-offset-4 hover:underline">
+						Open the free resume editor →
+					</Link>{" "}
+					·{" "}
+					<Link to="/auth/login" className="font-semibold text-ink-2 underline-offset-4 hover:underline">
+						Sign in
 					</Link>
 				</p>
 

@@ -78,6 +78,32 @@ type AppOptions = {
 	readWebFile?: ReadWebFile;
 };
 
+// Retired legacy URLs from a prior app on this domain; return 410 Gone immediately so search engines de-index them
+// faster without hitting the database as `/:username` profile lookups.
+const RETIRED_LEGACY_PATHS = new Set([
+	"/watchlist",
+	"/premium",
+	"/account",
+	"/history",
+	"/track-record",
+	"/squeeze",
+	"/analyze",
+	"/picks",
+]);
+
+function handleRetiredLegacyPath(pathname: string): Response | null {
+	const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, "").toLowerCase() : pathname;
+	if (!RETIRED_LEGACY_PATHS.has(normalized)) return null;
+	return new Response("Gone", {
+		status: 410,
+		headers: {
+			"Content-Type": "text/plain; charset=UTF-8",
+			"X-Robots-Tag": "noindex, nofollow",
+			"Cache-Control": "public, max-age=86400",
+		},
+	});
+}
+
 export function createApp(options: AppOptions = {}) {
 	prepareMcpDiscovery();
 	const app = new Hono<ServerEnvironment>();
@@ -266,6 +292,8 @@ export function createApp(options: AppOptions = {}) {
 			: next(),
 	);
 	app.on(["GET", "POST"], "/:username", limitBody(16 * 1024), async (c, next) => {
+		const retired = handleRetiredLegacyPath(c.req.path);
+		if (retired) return retired;
 		if (!isProfilePath(c.req.path)) return next();
 		const page = await serveResumePage(c.req.raw, { username: c.req.param("username"), primary: true }, client(c));
 		// `/login` and the like go to sign-in, unless an account of that name shares a page there. Every unavailable page

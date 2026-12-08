@@ -31,9 +31,12 @@ describe("the app's alias domain", () => {
 		);
 	});
 
-	it("redirects www counterpart to canonical app domain for app sections", () => {
-		const response = handleAlias(new Request("https://www.rxresu.me/auth/register"));
-		expect(response?.status).toBe(301);
-		expect(response?.headers.get("Location")).toBe("https://rxresu.me/auth/register");
-	});
+	it.each(["/", "/ats-checker", "/resume-templates", "/auth/register"])(
+		"redirects www counterpart to canonical app domain for %s",
+		(path) => {
+			const response = handleAlias(new Request(`https://www.rxresu.me${path}`));
+			expect(response?.status).toBe(301);
+			expect(response?.headers.get("Location")).toBe(`https://rxresu.me${path}`);
+		},
+	);
 });

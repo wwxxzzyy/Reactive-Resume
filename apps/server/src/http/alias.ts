@@ -13,7 +13,7 @@ const defaultWwwAlias =
 	!appHost.startsWith("www.") && appHost.includes(".") && !isIpHost(appHost) ? `www.${appHost}` : undefined;
 const defaultApexAlias = appHost.startsWith("www.") && !isIpHost(appHost) ? appHost.slice(4) : undefined;
 
-const targetAliases = new Set<string>([aliasHost, defaultWwwAlias, defaultApexAlias].filter(Boolean) as string[]);
+const canonicalHostAliases = new Set<string>([defaultWwwAlias, defaultApexAlias].filter(Boolean) as string[]);
 
 /**
  * The same path and query on `APP_URL`. Joined as text, not resolved as a URL: a path such as `//evil.example` would
@@ -22,14 +22,17 @@ const targetAliases = new Set<string>([aliasHost, defaultWwwAlias, defaultApexAl
 export const onAppDomain = (url: URL) => `${appOrigin}${url.pathname}${url.search}`;
 
 /**
- * The alias domain (`APP_ALIAS_URL` or www/apex counterpart) serves the same public pages as `APP_URL`: resumes,
- * `/<username>`, the home and marketing pages, and the API they call. Signing in and the editor live on `APP_URL` alone
- * (login cookies, passkeys and social sign-in belong to one domain), so on the alias those sections move there. Search
- * engines are pointed at `APP_URL` by each page's canonical address. Other hosts and paths are left alone.
+ * The www/apex counterpart always 301-redirects to `APP_URL` so search engines consolidate authority on one canonical
+ * hostname. A separate `APP_ALIAS_URL` (e.g. a short resume link domain) serves public pages itself and only redirects
+ * signed-in app sections (`/auth`, `/dashboard`, `/builder`, etc.) to `APP_URL`.
  */
 export function handleAlias(request: Request): Response | null {
-	if (targetAliases.size === 0) return null;
 	const url = new URL(request.url);
-	if (!targetAliases.has(url.host) || !isAppSectionPath(url.pathname)) return null;
-	return Response.redirect(onAppDomain(url), 301);
+	if (canonicalHostAliases.has(url.host)) {
+		return Response.redirect(onAppDomain(url), 301);
+	}
+	if (aliasHost && url.host === aliasHost && isAppSectionPath(url.pathname)) {
+		return Response.redirect(onAppDomain(url), 301);
+	}
+	return null;
 }

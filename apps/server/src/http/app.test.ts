@@ -363,4 +363,18 @@ describe("sign-in addresses", () => {
 		expect((await createApp().request("http://localhost:3000/__proto__")).status).toBe(404);
 		expect((await createApp().request("http://localhost:3000/login", { method: "POST" })).status).toBe(404);
 	});
+
+	it.each(["/watchlist", "/premium", "/account", "/history", "/track-record", "/squeeze", "/analyze", "/picks"])(
+		"returns 410 Gone for retired legacy path %s without hitting resume lookup",
+		async (path) => {
+			const { createApp } = await import("./app");
+			mocks.isProfilePath.mockReturnValue(true);
+
+			const response = await createApp().request(`http://localhost:3000${path}`);
+
+			expect(response.status).toBe(410);
+			expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+			expect(mocks.serveResumePage).not.toHaveBeenCalled();
+		},
+	);
 });

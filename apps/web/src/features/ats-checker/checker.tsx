@@ -185,12 +185,13 @@ function Idle({ error, posting, onPosting, onFile }: IdleProps) {
 		<div className="mx-auto grid w-full max-w-[640px] gap-5.5 px-4 py-16 sm:py-18">
 			<div className="grid justify-items-center gap-2.5 text-center">
 				<h1 className="font-display text-[34px] leading-10 font-medium sm:text-[44px] sm:leading-[48px]">
-					<Trans>Can software read your resume?</Trans>
+					<Trans>Free ATS Resume Checker &amp; Scanner</Trans>
 				</h1>
-				<p className="max-w-[520px] text-base leading-[25px] text-ink-2">
+				<p className="max-w-[540px] text-base leading-[25px] text-ink-2">
 					<Trans>
-						Upload a PDF and see the text an applicant tracking system extracts: what's missing, what's out of order,
-						and how to fix it. Free, no account needed.
+						Can software read your resume? Upload a PDF to get an instant online ATS score and see the exact text
+						applicant tracking systems extract: what's missing, what's out of order, and how to fix it. Free, no account
+						needed.
 					</Trans>
 				</p>
 			</div>
