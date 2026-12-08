@@ -81,9 +81,9 @@ export function handleRobots() {
 		`Sitemap: ${baseUrl}/sitemap.xml`,
 		`Host: ${host}`,
 		"",
-		"# LLM & Generative Engine Discovery",
-		`llms: ${baseUrl}/llms.txt`,
-		`llms-full: ${baseUrl}/llms-full.txt`,
+		"# LLM & Generative Engine Discovery (advertised via HTTP Link headers and Allow rules above)",
+		`# llms.txt: ${baseUrl}/llms.txt`,
+		`# llms-full.txt: ${baseUrl}/llms-full.txt`,
 		"",
 	].join("\n");
 

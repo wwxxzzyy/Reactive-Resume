@@ -16,8 +16,9 @@ it("allows major generative search engine crawlers and advertises llms feeds in 
 	expect(text).toContain("User-agent: OAI-SearchBot");
 	expect(text).toContain("User-agent: Claude-SearchBot");
 	expect(text).toContain("User-agent: PerplexityBot");
-	expect(text).toContain("llms: https://rxresu.me/llms.txt");
-	expect(text).toContain("llms-full: https://rxresu.me/llms-full.txt");
+	expect(text).toContain("Allow: /llms.txt");
+	expect(text).toContain("Allow: /llms-full.txt");
+	expect(text).not.toMatch(/^llms(?:-full)?:/m);
 });
 
 it("lists each indexed resume at its canonical address: the primary at /<username>", async () => {
