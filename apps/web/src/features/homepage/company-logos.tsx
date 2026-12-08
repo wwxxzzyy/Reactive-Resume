@@ -3,7 +3,7 @@ export function CompanyLogos() {
 	return (
 		<div className="relative mx-auto max-w-6xl px-(--gutter) py-10 text-center">
 			<p className="font-martian text-xs font-medium tracking-wider text-ink-3 uppercase">
-				Our job seekers land interviews & offers at top global companies
+				ATS-tested for hiring systems used at top global companies
 			</p>
 			<div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-6 opacity-60 grayscale transition-all duration-300 hover:opacity-85 hover:grayscale-0">
 				{/* Google */}

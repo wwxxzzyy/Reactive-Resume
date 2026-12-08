@@ -78,16 +78,16 @@ export function TemplatesShowcase() {
 			className="relative mx-auto max-w-[1440px] px-(--gutter) py-20"
 		>
 			<div className="flex flex-col items-center text-center">
-				<span className={cn(labelClass, "text-accent-text")}>Recruiter-Approved Layouts</span>
+				<span className={cn(labelClass, "text-accent-text")}>12 Free ATS Resume &amp; CV Templates</span>
 				<h2
 					id="templates-title"
 					className="font-anybody mt-3 text-[clamp(36px,5vw,64px)] leading-[1.05] font-light tracking-[-.03em] text-ink"
 				>
-					Templates engineered to get interviews
+					ATS-tested templates built to pass screening
 				</h2>
 				<p className="mt-4 max-w-2xl font-display text-lg text-ink-2">
-					Recruiters spend 6 seconds on initial screening. Our templates combine clean machine-parsable text for ATS
-					systems with elegant typographic hierarchy for human hiring managers.
+					Download clean, linear-reading vector PDF and Word DOCX templates engineered for Workday, Greenhouse, Lever,
+					and Taleo — 100% free with no paywalls or watermarks.
 				</p>
 			</div>
 
@@ -140,13 +140,20 @@ export function TemplatesShowcase() {
 				))}
 			</div>
 
-			<div className="mt-12 flex justify-center">
+			<div className="mt-12 flex flex-wrap justify-center gap-4">
 				<Link
 					to="/resume-templates"
 					className="inline-flex h-12 items-center gap-2 rounded-xl border border-line-2 bg-raised px-6 font-ui text-sm font-semibold text-ink shadow-sm transition-all hover:border-ink/20 hover:bg-hover"
 				>
-					<span>Explore all 18 free templates</span>
+					<span>Browse all 12 free ATS templates</span>
 					<Icon name="arrow-up-right" size={16} />
+				</Link>
+				<Link
+					to="/ats-checker"
+					className="inline-flex h-12 items-center gap-2 rounded-xl border border-accent/30 bg-accent-soft px-6 font-ui text-sm font-semibold text-accent-text shadow-sm transition-all hover:bg-accent hover:text-on-accent"
+				>
+					<Icon name="magnifying-glass" size={16} />
+					<span>Check your existing PDF first</span>
 				</Link>
 			</div>
 		</section>

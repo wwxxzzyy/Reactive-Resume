@@ -11,16 +11,16 @@ export function ApplicantFeatures() {
 			className="relative mx-auto max-w-[1440px] border-t border-line px-(--gutter) py-24"
 		>
 			<div className="flex flex-col items-center text-center">
-				<span className={cn(labelClass, "text-accent-text")}>The DipperGo Advantage</span>
+				<span className={cn(labelClass, "text-accent-text")}>Fix Every ATS Issue Automatically</span>
 				<h2
 					id="features-title"
 					className="font-anybody mt-3 max-w-3xl text-[clamp(36px,5vw,64px)] leading-[1.05] font-light tracking-[-.03em] text-balance text-ink"
 				>
-					Advanced intelligence built into your resume builder
+					Scan, fix, and tailor your resume in one workflow
 				</h2>
 				<p className="mt-4 max-w-2xl font-display text-lg text-ink-2">
-					Go far beyond static templates. DipperGo pairs precision typography with live ATS matching, algorithmic
-					page-squeezing, instant vCard QR generation, and total rewards compensation analytics.
+					Start with a free ATS scan or template. When you spot missing keywords or layout issues, import your PDF to
+					fix formatting, auto-fit to 1 page, and export vector PDF or Word DOCX in seconds.
 				</p>
 			</div>
 

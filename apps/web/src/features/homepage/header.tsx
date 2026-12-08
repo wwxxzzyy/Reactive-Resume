@@ -5,16 +5,15 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
 import { useLanding } from "./scroll";
 import { LanguageDoorway } from "./sections";
-import { CtaLink } from "./ui";
 import { useTheme } from "@/features/theme/provider";
 import { authClient } from "@/libs/auth/client";
 
 const getNavItems = () => [
-	{ to: "#templates", label: "Resume Templates", badge: "12 ATS" },
-	{ to: "/ats-checker", label: "ATS Resume Checker", badge: "Free Scan" },
-	{ to: "#ai-credits", label: "AI Packs & Pricing", badge: "No Sub", highlight: true },
-	{ to: "#features", label: "Features" },
-	{ to: "#capabilities", label: "Capabilities" },
+	{ to: "/ats-checker", label: "ATS Resume Checker", badge: "Free Scan", highlight: true },
+	{ to: "/resume-templates", label: "ATS Templates", badge: "12 Free" },
+	{ to: "/resume-examples", label: "Examples", badge: "6 Roles" },
+	{ to: "#ai-credits", label: "AI Packs", badge: "No Sub" },
+	{ to: "#faq", label: "FAQ" },
 ];
 
 export function LandingHeader() {
@@ -48,7 +47,7 @@ export function LandingHeader() {
 			<a
 				href="#top"
 				className="flex items-center gap-3 rounded-md transition-opacity hover:opacity-85"
-				aria-label="DipperGo Resume Builder"
+				aria-label="DipperGo Free ATS Resume Checker & Templates"
 			>
 				<img
 					src="/icon/light.svg?v=4"
@@ -68,11 +67,11 @@ export function LandingHeader() {
 					<div className="flex items-center gap-2">
 						<span className="font-anybody text-lg leading-none font-bold tracking-tight text-ink">DipperGo</span>
 						<span className="font-martian rounded border border-accent/25 bg-accent/15 px-1.5 py-0.5 text-[9.5px] leading-none font-bold tracking-wider text-accent-text uppercase">
-							Resume Builder
+							ATS Checker
 						</span>
 					</div>
 					<span className="font-martian mt-0.5 hidden text-[10px] font-medium tracking-tight text-ink-3 sm:block">
-						Free ATS Resumes &amp; Application Tracker
+						Free ATS Scanner &amp; 12 Resume Templates
 					</span>
 				</div>
 			</a>
@@ -147,7 +146,13 @@ export function LandingHeader() {
 						>
 							Sign in
 						</Link>
-						<CtaLink size="header" />
+						<Link
+							to="/ats-checker"
+							className="inline-flex h-[38px] shrink-0 items-center gap-1.5 rounded-sm bg-accent px-4 font-ui text-sm font-semibold text-on-accent transition-[background-color,transform] duration-[160ms] ease-out-strong hover:bg-accent-hover motion-safe:active:[transform:scale(.97)]"
+						>
+							<Icon name="magnifying-glass" size={14} />
+							<span>Scan Resume</span>
+						</Link>
 					</>
 				)}
 
@@ -173,7 +178,7 @@ export function LandingHeader() {
 					<div className="flex flex-col gap-4">
 						<div className="flex items-center gap-2 border-b border-line pb-3">
 							<span className="font-martian text-xs font-bold tracking-wider text-accent-text uppercase">
-								DipperGo · Free ATS Resume Builder
+								DipperGo · Free ATS Checker &amp; Templates
 							</span>
 						</div>
 
@@ -240,12 +245,12 @@ export function LandingHeader() {
 							) : (
 								<>
 									<Link
-										to="/auth/register"
+										to="/ats-checker"
 										onClick={() => setMobileMenuOpen(false)}
 										className="flex h-11 items-center justify-center gap-2 rounded-sm bg-accent font-ui font-semibold text-on-accent"
 									>
-										<span>Build Resume Free</span>
-										<Icon name="arrow-right" size={16} />
+										<Icon name="magnifying-glass" size={16} />
+										<span>Scan Resume Free</span>
 									</Link>
 									<Link
 										to="/auth/login"

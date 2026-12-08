@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { Icon } from "@reactive-resume/ui/components/icon";
-import { CtaLink } from "./ui";
 import { authClient } from "@/libs/auth/client";
 
 export function ClosingCta() {
@@ -23,7 +22,7 @@ export function ClosingCta() {
 				<div className="relative z-1 flex flex-col items-center">
 					<div className="inline-flex items-center gap-2 rounded-full border border-line bg-raised/80 px-4 py-1.5 text-xs font-semibold text-ink shadow-xs">
 						<span className="size-2 animate-pulse rounded-full bg-accent" />
-						<span className="font-martian text-ink-2">Get Started in 2 Minutes</span>
+						<span className="font-martian text-ink-2">Instant Browser Scan · No Login Required</span>
 						<span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent-text">
 							100% Free
 						</span>
@@ -33,33 +32,49 @@ export function ClosingCta() {
 						id="closing-title"
 						className="font-anybody mt-6 max-w-3xl text-[clamp(36px,5.5vw,72px)] leading-[1.06] font-light tracking-[-.03em] text-balance text-ink"
 					>
-						Start building your <em className="font-display font-normal text-accent-text italic">interview-winning</em>{" "}
-						resume today.
+						Check your <em className="font-display font-normal text-accent-text italic">ATS score</em> &amp; download a
+						free template today.
 					</h2>
 
 					<p className="mt-5 max-w-2xl font-display text-lg leading-relaxed text-pretty text-ink-2 sm:text-xl">
-						Choose from 21 recruiter-approved templates, run real-time JD keyword scoring, auto-fit your layout, and
-						compare job offers side-by-side. 100% free forever, no credit card required.
+						Run a private in-browser ATS resume scan in seconds, or choose from 12 recruiter-approved ATS resume &amp;
+						CV templates with free vector PDF and Word DOCX downloads. No credit card required.
 					</p>
 
 					{/* Action Buttons */}
 					<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
 						{isAuthenticated ? (
-							<Link
-								to="/dashboard"
-								className="inline-flex h-14 items-center gap-2.5 rounded-sm bg-accent px-8 font-ui text-[17px] font-semibold text-on-accent shadow-e2 transition-all hover:bg-accent-hover motion-safe:active:scale-[.97]"
-							>
-								<span>Go to Your Dashboard</span>
-								<Icon name="arrow-right" size={20} />
-							</Link>
+							<>
+								<Link
+									to="/ats-checker"
+									className="inline-flex h-14 items-center gap-2.5 rounded-sm bg-accent px-8 font-ui text-[17px] font-semibold text-on-accent shadow-e2 transition-all hover:bg-accent-hover motion-safe:active:scale-[.97]"
+								>
+									<Icon name="magnifying-glass" size={18} />
+									<span>Scan Your Resume Free</span>
+								</Link>
+								<Link
+									to="/dashboard"
+									className="inline-flex h-14 items-center justify-center gap-2 rounded-sm border border-line-2 bg-raised px-7 font-ui text-[17px] font-semibold text-ink shadow-sm transition-all hover:border-ink/20 hover:bg-hover motion-safe:active:scale-[.97]"
+								>
+									<span>Go to Your Dashboard</span>
+									<Icon name="arrow-right" size={18} />
+								</Link>
+							</>
 						) : (
 							<>
-								<CtaLink size="closing" />
 								<Link
-									to="/auth/login"
+									to="/ats-checker"
+									className="inline-flex h-14 items-center gap-2.5 rounded-sm bg-accent px-8 font-ui text-[17px] font-semibold text-on-accent shadow-e2 transition-all hover:bg-accent-hover motion-safe:active:scale-[.97]"
+								>
+									<Icon name="magnifying-glass" size={18} />
+									<span>Scan Your Resume Free</span>
+									<Icon name="arrow-right" size={18} />
+								</Link>
+								<Link
+									to="/resume-templates"
 									className="inline-flex h-14 items-center justify-center rounded-sm border border-line-2 bg-raised px-7 font-ui text-[17px] font-semibold text-ink shadow-sm transition-all hover:border-ink/20 hover:bg-hover motion-safe:active:scale-[.97]"
 								>
-									Sign in to existing account
+									Browse 12 Free ATS Templates
 								</Link>
 							</>
 						)}
@@ -69,19 +84,19 @@ export function ClosingCta() {
 					<div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-ui text-xs font-medium text-ink-2">
 						<div className="flex items-center gap-1.5">
 							<Icon name="check-circle" size={16} className="text-accent" filled />
-							<span>21 ATS-Optimized Templates</span>
+							<span>Private In-Browser ATS Scanner</span>
 						</div>
 						<div className="flex items-center gap-1.5">
 							<Icon name="check-circle" size={16} className="text-accent" filled />
-							<span>Vector PDF & Word DOCX</span>
+							<span>12 ATS-Optimized Templates</span>
+						</div>
+						<div className="flex items-center gap-1.5">
+							<Icon name="check-circle" size={16} className="text-accent" filled />
+							<span>Vector PDF &amp; Word DOCX</span>
 						</div>
 						<div className="flex items-center gap-1.5">
 							<Icon name="check-circle" size={16} className="text-accent" filled />
 							<span>Zero Paywalls or Watermarks</span>
-						</div>
-						<div className="flex items-center gap-1.5">
-							<Icon name="check-circle" size={16} className="text-accent" filled />
-							<span>Instant Free Export</span>
 						</div>
 					</div>
 				</div>

@@ -131,7 +131,7 @@ export function LandingFooter() {
 						<Link
 							to="/"
 							className="flex items-center gap-3 transition-opacity hover:opacity-85"
-							aria-label="DipperGo Resume Builder"
+							aria-label="DipperGo Free ATS Resume Checker & Templates"
 						>
 							<img src="/icon/light.svg?v=4" alt="DipperGo" width={36} height={36} className="size-9 dark:hidden" />
 							<img
@@ -145,32 +145,32 @@ export function LandingFooter() {
 								<div className="flex items-center gap-2">
 									<span className="font-anybody text-xl leading-none font-bold tracking-tight text-ink">DipperGo</span>
 									<span className="font-martian rounded border border-accent/25 bg-accent/15 px-1.5 py-0.5 text-[9.5px] leading-none font-bold tracking-wider text-accent-text uppercase">
-										Resume Builder
+										ATS Checker
 									</span>
 								</div>
 								<span className="font-martian mt-0.5 text-[10.5px] font-medium tracking-tight text-ink-3">
-									Free ATS Resumes &amp; Application Platform
+									Free ATS Scanner &amp; 12 Resume Templates
 								</span>
 							</div>
 						</Link>
 
 						<p className="mt-1 max-w-sm font-ui text-sm leading-relaxed text-ink-2">
-							The recruiter-approved resume builder. Engineered with clean semantic hierarchy for ATS parsers,
-							recruiter-approved typography, and a built-in application tracker.
+							Free in-browser ATS resume checker and 12 recruiter-approved ATS resume &amp; CV templates. Export clean
+							vector PDF and Word DOCX files with zero paywalls.
 						</p>
 
 						<ul className="mt-2 flex flex-col gap-2 font-ui text-xs text-ink-2">
 							<li className="flex items-center gap-2">
 								<Icon name="check-circle" size={15} className="text-accent" filled />
-								<span>21 Recruiter-Approved ATS Templates</span>
+								<span>Private In-Browser ATS Resume Scanner</span>
 							</li>
 							<li className="flex items-center gap-2">
 								<Icon name="check-circle" size={15} className="text-accent" filled />
-								<span>Free Vector PDF &amp; Word DOCX Exports</span>
+								<span>12 Recruiter-Approved ATS Templates</span>
 							</li>
 							<li className="flex items-center gap-2">
 								<Icon name="check-circle" size={15} className="text-accent" filled />
-								<span>100% Free Forever · Zero Paywalls</span>
+								<span>Free Vector PDF &amp; Word DOCX · Zero Paywalls</span>
 							</li>
 						</ul>
 

@@ -1,5 +1,5 @@
+import { Link } from "@tanstack/react-router";
 import { Icon } from "@reactive-resume/ui/components/icon";
-import { CtaLink } from "./ui";
 
 const capabilities = [
 	{
@@ -203,11 +203,11 @@ export function ComparisonSection() {
 						id="comparison-title"
 						className="font-anybody mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl"
 					>
-						DipperGo vs. paid resume builders
+						DipperGo vs. paid ATS scanners &amp; resume sites
 					</h3>
 					<p className="mt-2 text-sm text-ink-2">
-						Most resume builders let you spend an hour writing, then lock PDF and Word downloads behind a recurring
-						subscription. DipperGo keeps every core feature 100% free.
+						Most resume sites lock ATS checks, PDF exports, and Word templates behind recurring subscriptions. DipperGo
+						keeps ATS scanning and all 12 templates 100% free.
 					</p>
 				</div>
 
@@ -256,13 +256,20 @@ export function ComparisonSection() {
 			<div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl border border-line bg-raised/60 p-6 backdrop-blur-xs sm:flex-row sm:p-8">
 				<div>
 					<h3 className="font-display text-lg font-semibold text-ink">
-						Experience all capabilities with zero restrictions
+						Check your ATS score or grab a free template—zero restrictions
 					</h3>
 					<p className="mt-1 text-sm text-ink-2">
-						Create unlimited resumes, run instant ATS audits, and track job applications—no credit card required.
+						Run unlimited private ATS scans in your browser and export clean PDF or Word DOCX templates with no credit
+						card required.
 					</p>
 				</div>
-				<CtaLink size="hero" className="h-11 shrink-0 px-5 text-sm" />
+				<Link
+					to="/ats-checker"
+					className="inline-flex h-11 shrink-0 items-center gap-2 rounded-sm bg-accent px-5 font-ui text-sm font-semibold text-on-accent shadow-e2 transition-colors hover:bg-accent-hover"
+				>
+					<Icon name="magnifying-glass" size={16} />
+					<span>Scan Your Resume Free</span>
+				</Link>
 			</div>
 		</section>
 	);
