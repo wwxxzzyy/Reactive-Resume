@@ -16,6 +16,12 @@ function textResponse(body: string) {
 	});
 }
 
+export const INDEXNOW_KEY = "dippergo9f8e7d6c5b4a3210fedcba98";
+
+export function handleIndexNowKey() {
+	return textResponse(INDEXNOW_KEY);
+}
+
 function formatTemplateTitle(id: string): string {
 	return id
 		.split("-")
@@ -25,7 +31,6 @@ function formatTemplateTitle(id: string): string {
 
 export function handleRobots() {
 	const baseUrl = appUrl();
-	const host = new URL(baseUrl).host;
 	const body = [
 		"# Generative Engine & AI Search Crawlers",
 		"User-agent: GPTBot",
@@ -49,6 +54,7 @@ export function handleRobots() {
 		"Allow: /llms-full.txt",
 		"Allow: /resume-templates",
 		"Allow: /resume-examples",
+		"Allow: /resume-keyword-scanner",
 		"Allow: /ats-checker",
 		"Disallow: /api/",
 		"Disallow: /admin/",
@@ -79,7 +85,6 @@ export function handleRobots() {
 		"Allow: /.well-known/agent-skills/",
 		"",
 		`Sitemap: ${baseUrl}/sitemap.xml`,
-		`Host: ${host}`,
 		"",
 		"# LLM & Generative Engine Discovery (advertised via HTTP Link headers and Allow rules above)",
 		`# llms.txt: ${baseUrl}/llms.txt`,
@@ -91,10 +96,17 @@ export function handleRobots() {
 }
 
 // The marketing pages; resumes whose owners opted in are listed on the sitemap's other pages.
-const sitemapPaths = [
+export const sitemapPaths = [
 	"/",
 	"/ats-checker",
+	"/ats-checker/workday",
+	"/ats-checker/greenhouse",
+	"/ats-checker/taleo",
+	"/ats-checker/lever",
+	"/ats-checker/icims",
+	"/resume-keyword-scanner",
 	"/resume-templates",
+	...primaryTemplates.map((id) => `/resume-templates/${id}`),
 	"/resume-examples",
 	"/resume-examples/software-engineer",
 	"/resume-examples/product-manager",

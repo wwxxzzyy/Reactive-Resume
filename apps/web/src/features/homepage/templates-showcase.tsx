@@ -4,7 +4,7 @@ import { cn } from "@reactive-resume/utils/style";
 import { labelClass } from "./ui";
 
 type FeaturedTemplate = {
-	id: string;
+	id: "harvard" | "silicon" | "mckinsey" | "stanford" | "linear-mono" | "modern-split";
 	name: string;
 	tagline: string;
 	imageUrl: string;
@@ -98,7 +98,11 @@ export function TemplatesShowcase() {
 						className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-4 transition-all duration-300 hover:-translate-y-1 hover:border-line-2 hover:shadow-xl dark:hover:shadow-black/40"
 					>
 						{/* Template preview frame */}
-						<div className="relative aspect-[612/792] w-full overflow-hidden rounded-xl border border-line/60 bg-raised">
+						<Link
+							to="/resume-templates/$templateId"
+							params={{ templateId: template.id }}
+							className="relative block aspect-[612/792] w-full overflow-hidden rounded-xl border border-line/60 bg-raised"
+						>
 							<img
 								src={template.imageUrl}
 								alt={`${template.name} resume template`}
@@ -109,13 +113,21 @@ export function TemplatesShowcase() {
 								<span className="size-1.5 rounded-full bg-accent" />
 								{template.atsScore}
 							</div>
-						</div>
+						</Link>
 
 						{/* Template details */}
 						<div className="mt-4 flex flex-1 flex-col justify-between">
 							<div>
 								<div className="flex items-center justify-between">
-									<h3 className="font-display text-xl font-semibold text-ink">{template.name}</h3>
+									<h3 className="font-display text-xl font-semibold text-ink">
+										<Link
+											to="/resume-templates/$templateId"
+											params={{ templateId: template.id }}
+											className="transition-colors hover:text-accent-text"
+										>
+											{template.name}
+										</Link>
+									</h3>
 									<span className="font-martian rounded-md border border-line px-2 py-0.5 text-[11px] font-medium text-ink-3">
 										{template.layout}
 									</span>
@@ -126,12 +138,13 @@ export function TemplatesShowcase() {
 								</p>
 							</div>
 
-							<div className="mt-5 border-t border-line pt-3">
+							<div className="mt-5 flex items-center gap-2 border-t border-line pt-3">
 								<Link
-									to="/auth/register"
-									className="flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-line bg-raised font-ui text-sm font-semibold text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent"
+									to="/resume-templates/$templateId"
+									params={{ templateId: template.id }}
+									className="flex h-10 flex-1 items-center justify-center gap-2 rounded-lg border border-line bg-raised font-ui text-sm font-semibold text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent"
 								>
-									<span>Use This Template</span>
+									<span>Preview &amp; Download</span>
 									<Icon name="arrow-right" size={16} />
 								</Link>
 							</div>

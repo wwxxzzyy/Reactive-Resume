@@ -39,4 +39,26 @@ describe("the app's alias domain", () => {
 			expect(response?.headers.get("Location")).toBe(`https://rxresu.me${path}`);
 		},
 	);
+
+	it("301-redirects proxied HTTP requests on the canonical host to HTTPS", () => {
+		const forwarded = handleAlias(
+			new Request("http://rxresu.me/ats-checker?ref=1", { headers: { "x-forwarded-proto": "http" } }),
+		);
+		expect(forwarded?.status).toBe(301);
+		expect(forwarded?.headers.get("Location")).toBe("https://rxresu.me/ats-checker?ref=1");
+
+		const cloudflare = handleAlias(
+			new Request("http://rxresu.me/", { headers: { "cf-visitor": '{"scheme":"http"}' } }),
+		);
+		expect(cloudflare?.status).toBe(301);
+		expect(cloudflare?.headers.get("Location")).toBe("https://rxresu.me/");
+
+		expect(
+			handleAlias(new Request("http://rxresu.me/", { headers: { "cf-visitor": '{"scheme":"https"}' } })),
+		).toBeNull();
+		expect(handleAlias(new Request("http://rxresu.me/", { headers: { "x-forwarded-proto": "https" } }))).toBeNull();
+		expect(
+			handleAlias(new Request("http://localhost:3000/api/health", { headers: { "x-forwarded-proto": "http" } })),
+		).toBeNull();
+	});
 });

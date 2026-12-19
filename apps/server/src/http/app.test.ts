@@ -74,6 +74,8 @@ vi.mock("../static/seo", () => ({
 	handleSitemap: mocks.handleSitemap,
 	handleLlms: mocks.handleLlms,
 	handleLlmsFull: mocks.handleLlmsFull,
+	handleIndexNowKey: vi.fn(() => new Response("dippergo9f8e7d6c5b4a3210fedcba98")),
+	INDEXNOW_KEY: "dippergo9f8e7d6c5b4a3210fedcba98",
 }));
 
 vi.mock("../static/web", () => ({

@@ -9,10 +9,10 @@ import { useTheme } from "@/features/theme/provider";
 import { authClient } from "@/libs/auth/client";
 
 const getNavItems = () => [
-	{ to: "/ats-checker", label: "ATS Resume Checker", badge: "Free Scan", highlight: true },
+	{ to: "/ats-checker", label: "ATS Checker", badge: "Free Scan", highlight: true },
+	{ to: "/resume-keyword-scanner", label: "Keyword Scanner", badge: "Free" },
 	{ to: "/resume-templates", label: "ATS Templates", badge: "12 Free" },
-	{ to: "/resume-examples", label: "Examples", badge: "6 Roles" },
-	{ to: "#ai-credits", label: "AI Packs", badge: "No Sub" },
+	{ to: "/resume-examples", label: "Examples" },
 	{ to: "#faq", label: "FAQ" },
 ];
 

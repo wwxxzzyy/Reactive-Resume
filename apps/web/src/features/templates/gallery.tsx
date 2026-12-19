@@ -89,9 +89,10 @@ export function TemplateGallery({ signedIn = false }: TemplateGalleryProps) {
 							const layout = templateLayouts[id];
 							return (
 								<article key={id} id={id} className="scroll-mt-24">
-									<a
-										href={`/templates/pdf/${id}.pdf`}
-										aria-label={t`Preview ${name} sample PDF`}
+									<Link
+										to="/resume-templates/$templateId"
+										params={{ templateId: id }}
+										aria-label={t`View ${name} ATS resume template details`}
 										className="mx-auto block w-full max-w-74.5 rounded-sm focus-visible:outline-offset-4"
 									>
 										<img
@@ -105,10 +106,18 @@ export function TemplateGallery({ signedIn = false }: TemplateGalleryProps) {
 											loading={index < 3 ? "eager" : "lazy"}
 											fetchPriority={index === 0 ? "high" : "auto"}
 											decoding="async"
-											className="aspect-[298/420] w-full rounded-sm bg-paper object-contain shadow-paper dark:brightness-[.93]"
+											className="aspect-[298/420] w-full rounded-sm bg-paper object-contain shadow-paper transition-transform duration-300 hover:-translate-y-0.5 dark:brightness-[.93]"
 										/>
-									</a>
-									<h2 className="font-anybody mt-6 text-[32px] leading-tight font-light tracking-[-.02em]">{name}</h2>
+									</Link>
+									<h2 className="font-anybody mt-6 text-[32px] leading-tight font-light tracking-[-.02em]">
+										<Link
+											to="/resume-templates/$templateId"
+											params={{ templateId: id }}
+											className="transition-colors hover:text-accent-text"
+										>
+											{name}
+										</Link>
+									</h2>
 									<p className={cn(labelClass, "mt-1 text-ink-3")}>
 										{layout.columns === 1 ? t`One column` : t`Two columns`}
 									</p>

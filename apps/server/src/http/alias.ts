@@ -6,6 +6,7 @@ const aliasHost = env.APP_ALIAS_URL ? new URL(env.APP_ALIAS_URL).host : undefine
 const appUrlParsed = new URL(env.APP_URL);
 const appOrigin = appUrlParsed.origin;
 const appHost = appUrlParsed.host;
+const appIsHttps = appUrlParsed.protocol === "https:";
 
 const isIpHost = (host: string) => /^(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?$/.test(host) || host.startsWith("[");
 
@@ -30,6 +31,16 @@ export function handleAlias(request: Request): Response | null {
 	const url = new URL(request.url);
 	if (canonicalHostAliases.has(url.host)) {
 		return Response.redirect(onAppDomain(url), 301);
+	}
+	if (appIsHttps && url.host === appHost) {
+		const cfScheme = request.headers
+			.get("cf-visitor")
+			?.match(/"scheme"\s*:\s*"(https?)"/i)?.[1]
+			?.toLowerCase();
+		const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase();
+		if ((cfScheme ?? forwardedProto) === "http") {
+			return Response.redirect(onAppDomain(url), 301);
+		}
 	}
 	if (aliasHost && url.host === aliasHost && isAppSectionPath(url.pathname)) {
 		return Response.redirect(onAppDomain(url), 301);

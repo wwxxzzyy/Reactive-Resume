@@ -9,7 +9,21 @@ vi.mock("@reactive-resume/api/features/resume/web-page", () => ({
 	],
 }));
 
-const { handlePagesSitemap, handleResumesSitemap, handleLlms, handleLlmsFull, handleRobots } = await import("./seo");
+const {
+	handlePagesSitemap,
+	handleResumesSitemap,
+	handleLlms,
+	handleLlmsFull,
+	handleRobots,
+	handleIndexNowKey,
+	INDEXNOW_KEY,
+} = await import("./seo");
+
+it("serves the IndexNow verification key", async () => {
+	const response = handleIndexNowKey();
+	expect(response.status).toBe(200);
+	expect(await response.text()).toBe(INDEXNOW_KEY);
+});
 
 it("allows major generative search engine crawlers and advertises llms feeds in robots.txt", async () => {
 	const text = await handleRobots().text();
@@ -19,6 +33,7 @@ it("allows major generative search engine crawlers and advertises llms feeds in 
 	expect(text).toContain("Allow: /llms.txt");
 	expect(text).toContain("Allow: /llms-full.txt");
 	expect(text).not.toMatch(/^llms(?:-full)?:/m);
+	expect(text).not.toMatch(/^Host:/m);
 });
 
 it("lists each indexed resume at its canonical address: the primary at /<username>", async () => {
@@ -62,12 +77,17 @@ describe("localized sitemap", () => {
 		const locations = entries.map((entry) => entry.loc);
 
 		expect(response.headers.get("Content-Type")).toBe("application/xml; charset=UTF-8");
-		expect(entries).toHaveLength(14 * supportedLocales.length);
+		expect(entries).toHaveLength(32 * supportedLocales.length);
 		expect(new Set(locations).size).toBe(entries.length);
 		for (const path of [
 			"/",
 			"/ats-checker",
+			"/ats-checker/workday",
+			"/ats-checker/greenhouse",
+			"/resume-keyword-scanner",
 			"/resume-templates",
+			"/resume-templates/harvard",
+			"/resume-templates/jake-ats",
 			"/resume-examples",
 			"/resume-examples/software-engineer",
 			"/vs/zety",

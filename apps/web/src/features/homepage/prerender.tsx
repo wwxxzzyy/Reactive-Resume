@@ -14,13 +14,18 @@ import { IconContext } from "@phosphor-icons/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createMemoryHistory, createRootRoute, createRouter, RouterContextProvider } from "@tanstack/react-router";
 import { renderToString } from "react-dom/server";
+import { primaryTemplates } from "@reactive-resume/schema/templates";
 import { isRTL, supportedLocales } from "@reactive-resume/utils/locale";
 import { Homepage } from "./page";
 import { AtsCheckerPage } from "@/features/ats-checker/page";
+import { AtsSystemPage } from "@/features/ats-checker/system-page";
+import { ATS_SYSTEMS } from "@/features/ats-checker/systems";
 import { COMPETITOR_COMPARISONS } from "@/features/compare/data";
 import { CompetitorComparisonPage } from "@/features/compare/page";
 import { RESUME_ROLE_EXAMPLES } from "@/features/examples/data";
 import { ResumeExamplesPage } from "@/features/examples/page";
+import { getKeywordScannerMeta, KeywordScannerPage } from "@/features/keyword-scanner/page";
+import { getTemplateDetailMeta, TemplateDetailPage } from "@/features/templates/detail";
 import { TemplateGallery } from "@/features/templates/gallery";
 import { ThemeProvider } from "@/features/theme/provider";
 import { getLocaleMessages } from "@/libs/locale";
@@ -76,6 +81,41 @@ const competitorPages = Object.fromEntries(
 	]),
 );
 
+const atsSystemPages = Object.fromEntries(
+	ATS_SYSTEMS.map((system): [string, PrerenderPageEntry] => [
+		`ats-checker/${system.slug}`,
+		{
+			path: `/ats-checker/${system.slug}`,
+			meta: () => ({
+				title: system.title,
+				description: system.description,
+			}),
+			render: () => (
+				<>
+					<Header />
+					<AtsSystemPage system={system} signedIn={false} />
+				</>
+			),
+		},
+	]),
+);
+
+const templateDetailPages = Object.fromEntries(
+	primaryTemplates.map((templateId): [string, PrerenderPageEntry] => [
+		`resume-templates/${templateId}`,
+		{
+			path: `/resume-templates/${templateId}`,
+			meta: () => getTemplateDetailMeta(templateId),
+			render: () => (
+				<>
+					<Header />
+					<TemplateDetailPage templateId={templateId} signedIn={false} />
+				</>
+			),
+		},
+	]),
+);
+
 const pages: Record<string, PrerenderPageEntry> = {
 	home: { path: "/", meta: getHomepageMeta, render: () => <Homepage /> },
 	"resume-templates": {
@@ -98,6 +138,16 @@ const pages: Record<string, PrerenderPageEntry> = {
 			</>
 		),
 	},
+	"resume-keyword-scanner": {
+		path: "/resume-keyword-scanner",
+		meta: getKeywordScannerMeta,
+		render: () => (
+			<>
+				<Header />
+				<KeywordScannerPage />
+			</>
+		),
+	},
 	// What the /_home layout renders around the checker for a signed-out visitor (routes/_home/route.tsx).
 	"ats-checker": {
 		path: "/ats-checker",
@@ -111,6 +161,8 @@ const pages: Record<string, PrerenderPageEntry> = {
 	},
 	...rolePages,
 	...competitorPages,
+	...atsSystemPages,
+	...templateDetailPages,
 };
 
 type PrerenderedPage = string;

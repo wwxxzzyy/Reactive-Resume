@@ -297,6 +297,46 @@ echo "=== Testing public domain endpoint ${APP_URL}/api/health ==="
 DOMAIN_HEALTH=$(curl -s -m 5 "${APP_URL}/api/health" || true)
 if echo "${DOMAIN_HEALTH}" | grep -q '"status":"healthy"'; then
   echo "✓ Public domain check passed via Cloudflare!"
+  echo ""
+  echo "=== Submitting updated URLs to IndexNow (Bing / ChatGPT / DuckDuckGo) ==="
+  INDEXNOW_KEY="dippergo9f8e7d6c5b4a3210fedcba98"
+  INDEXNOW_HOST="${APP_URL#https://}"
+  INDEXNOW_HOST="${INDEXNOW_HOST#http://}"
+  INDEXNOW_HOST="${INDEXNOW_HOST%%/*}"
+  INDEXNOW_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -m 10 -X POST "https://api.indexnow.org/indexnow" \
+    -H "Content-Type: application/json; charset=utf-8" \
+    -d "{
+      \"host\": \"${INDEXNOW_HOST}\",
+      \"key\": \"${INDEXNOW_KEY}\",
+      \"keyLocation\": \"${APP_URL}/${INDEXNOW_KEY}.txt\",
+      \"urlList\": [
+        \"${APP_URL}/\",
+        \"${APP_URL}/ats-checker\",
+        \"${APP_URL}/ats-checker/workday\",
+        \"${APP_URL}/ats-checker/greenhouse\",
+        \"${APP_URL}/ats-checker/taleo\",
+        \"${APP_URL}/ats-checker/lever\",
+        \"${APP_URL}/ats-checker/icims\",
+        \"${APP_URL}/resume-keyword-scanner\",
+        \"${APP_URL}/resume-templates\",
+        \"${APP_URL}/resume-templates/harvard\",
+        \"${APP_URL}/resume-templates/silicon\",
+        \"${APP_URL}/resume-templates/mckinsey\",
+        \"${APP_URL}/resume-templates/stanford\",
+        \"${APP_URL}/resume-templates/wall-street\",
+        \"${APP_URL}/resume-templates/jake-ats\",
+        \"${APP_URL}/resume-templates/linear-mono\",
+        \"${APP_URL}/resume-templates/modern-split\",
+        \"${APP_URL}/resume-templates/tokyo-compact\",
+        \"${APP_URL}/resume-templates/corporate-split\",
+        \"${APP_URL}/resume-templates/cambridge-cv\",
+        \"${APP_URL}/resume-templates/creative-studio\",
+        \"${APP_URL}/resume-examples\",
+        \"${APP_URL}/vs/jobscan\",
+        \"${APP_URL}/vs/zety\"
+      ]
+    }" || true)
+  echo "✓ IndexNow submission returned HTTP ${INDEXNOW_STATUS:-skipped}"
 else
   echo "Notice: Public domain check returned: ${DOMAIN_HEALTH:-No response yet (Cloudflare propagation / DNS routing may take a minute)}"
 fi

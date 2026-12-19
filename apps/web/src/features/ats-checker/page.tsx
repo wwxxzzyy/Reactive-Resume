@@ -1,6 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { Link } from "@tanstack/react-router";
 import { AtsChecker } from "./checker";
+import { ATS_SYSTEMS } from "./systems";
 
 type AtsCheckerPageProps = { signedIn: boolean; importPending: boolean };
 
@@ -61,6 +62,27 @@ export function AtsCheckerPage({ signedIn, importPending }: AtsCheckerPageProps)
 				</ul>
 			</section>
 
+			<section aria-labelledby="ats-systems-directory" className="mx-auto max-w-3xl border-t border-line px-6 py-12">
+				<h2 id="ats-systems-directory" className="font-display text-2xl font-medium text-ink">
+					{t`Test your resume for a specific ATS platform`}
+				</h2>
+				<p className="mt-2 text-sm text-ink-2">
+					{t`Each enterprise hiring system parses columns, dates, and keywords differently. Pick your target portal:`}
+				</p>
+				<div className="mt-4 flex flex-wrap gap-2.5">
+					{ATS_SYSTEMS.map((system) => (
+						<Link
+							key={system.slug}
+							to="/ats-checker/$system"
+							params={{ system: system.slug }}
+							className="rounded-lg border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:border-accent hover:text-accent-text"
+						>
+							{system.name} ATS Checker →
+						</Link>
+					))}
+				</div>
+			</section>
+
 			<section aria-labelledby="ats-faq" className="mx-auto max-w-3xl border-t border-line px-6 py-12">
 				<h2 id="ats-faq" className="font-display text-2xl font-medium text-ink">
 					{t`Frequently asked questions`}
@@ -79,6 +101,9 @@ export function AtsCheckerPage({ signedIn, importPending }: AtsCheckerPageProps)
 				aria-label={t`Related resume tools`}
 				className="mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6 pb-14 text-sm text-ink-2"
 			>
+				<Link to="/resume-keyword-scanner" className="text-accent-text underline underline-offset-4">
+					{t`Free Resume Keyword Scanner`}
+				</Link>
 				<Link to="/resume-templates" className="text-accent-text underline underline-offset-4">
 					{t`Browse free ATS resume templates`}
 				</Link>

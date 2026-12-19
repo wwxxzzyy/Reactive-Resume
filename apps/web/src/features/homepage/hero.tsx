@@ -57,13 +57,36 @@ export function Hero() {
 						<span>Browse 12 Free ATS Templates</span>
 						<Icon name="arrow-right" size={18} />
 					</Link>
-					<a
-						href="#ai-credits"
-						className="inline-flex h-[54px] items-center gap-2 rounded-sm border border-amber-500/30 bg-amber-500/10 px-5 font-ui text-base font-semibold text-amber-700 shadow-sm transition-all hover:border-amber-500/50 hover:bg-amber-500/15 dark:text-amber-300"
+					<Link
+						to="/resume-keyword-scanner"
+						className="inline-flex h-[54px] items-center gap-2 rounded-sm border border-line-2 bg-raised px-5 font-ui text-base font-semibold text-ink shadow-sm transition-all hover:border-ink/20 hover:bg-hover"
 					>
-						<Icon name="lightning" size={18} className="fill-amber-500 text-amber-500" />
-						<span>AI Credit Packs (No Sub)</span>
-					</a>
+						<Icon name="sparkle" size={18} className="text-accent-text" />
+						<span>Keyword Scanner</span>
+					</Link>
+				</div>
+
+				{/* Direct ATS Portal Quick Links */}
+				<div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs text-ink-3">
+					<span className="font-medium text-ink-2">Test by ATS:</span>
+					{(
+						[
+							["workday", "Workday"],
+							["greenhouse", "Greenhouse"],
+							["taleo", "Taleo"],
+							["lever", "Lever"],
+							["icims", "iCIMS"],
+						] as const
+					).map(([slug, label]) => (
+						<Link
+							key={slug}
+							to="/ats-checker/$system"
+							params={{ system: slug }}
+							className="rounded-full border border-line bg-surface/80 px-2.5 py-1 font-medium text-ink-2 transition-colors hover:border-accent hover:text-accent-text"
+						>
+							{label}
+						</Link>
+					))}
 				</div>
 
 				<p className="mt-3.5 font-ui text-xs text-ink-3 sm:text-sm">

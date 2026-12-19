@@ -14,7 +14,13 @@ type FooterLink =
 	| { label: string; href: string; badge?: string; highlight?: boolean }
 	| {
 			label: string;
-			to: "/ats-checker" | "/auth/login" | "/auth/register" | "/resume-examples" | "/resume-templates";
+			to:
+				| "/ats-checker"
+				| "/auth/login"
+				| "/auth/register"
+				| "/resume-examples"
+				| "/resume-keyword-scanner"
+				| "/resume-templates";
 			badge?: string;
 			highlight?: boolean;
 	  };
@@ -22,14 +28,14 @@ type FooterLink =
 const getColumns = (): { id: string; title: string; links: FooterLink[] }[] => [
 	{
 		id: "product",
-		title: "Product & Tools",
+		title: "Free ATS Tools",
 		links: [
-			{ label: "Resume Templates", to: "/resume-templates", badge: "12 ATS" },
-			{ label: "Resume Examples", to: "/resume-examples", badge: "6 Roles" },
-			{ label: "ATS Resume Scanner", to: "/ats-checker", badge: "Free Scan", highlight: true },
-			{ label: "AI Credit Packs", href: "#ai-credits", badge: "No Sub", highlight: true },
-			{ label: "Job Tracker Kanban", to: "/auth/register" },
-			{ label: "Export Engine", href: "#capabilities" },
+			{ label: "ATS Resume Checker", to: "/ats-checker", badge: "Free Scan", highlight: true },
+			{ label: "Resume Keyword Scanner", to: "/resume-keyword-scanner", badge: "Free", highlight: true },
+			{ label: "ATS Resume Templates", to: "/resume-templates", badge: "12 ATS" },
+			{ label: "Workday ATS Checker", href: "/ats-checker/workday" },
+			{ label: "Greenhouse ATS Checker", href: "/ats-checker/greenhouse" },
+			{ label: "Taleo / Lever / iCIMS", href: "/ats-checker/taleo" },
 		],
 	},
 	{

@@ -269,4 +269,52 @@ describe("web app fallback classification", () => {
 			expect(fs.readFile).not.toHaveBeenCalled();
 		},
 	);
+
+	it("strips pre-existing canonical and social tags so subpages emit a single canonical and OG set", async () => {
+		const shellWithBaselineTags = `
+			<!doctype html>
+			<html>
+				<head>
+					<title>ATS Checker</title>
+					<meta name="description" content="Scan your resume." />
+					<meta name="robots" content="index, follow" />
+					<meta property="og:url" content="https://rxresu.me/" />
+					<meta property="og:title" content="Homepage Title" />
+					<meta name="twitter:title" content="Homepage Title" />
+					<link rel="canonical" href="https://rxresu.me/" />
+				</head>
+				<body><div id="app"></div></body>
+			</html>
+		`;
+		vi.mocked(fs.readFile).mockResolvedValue(shellWithBaselineTags);
+
+		const html = await (await handleWebApp(new Request("https://rxresu.me/ats-checker"))).text();
+
+		expect([...html.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi)]).toHaveLength(1);
+		expect(html).toContain('<link rel="canonical" href="https://rxresu.me/ats-checker">');
+		expect([...html.matchAll(/<meta\b[^>]*property=["']og:url["'][^>]*>/gi)]).toHaveLength(1);
+		expect(html).toContain('<meta property="og:url" content="https://rxresu.me/ats-checker">');
+		expect([...html.matchAll(/<meta\b[^>]*property=["']og:title["'][^>]*>/gi)]).toHaveLength(1);
+		expect([...html.matchAll(/<meta\b[^>]*name=["']robots["'][^>]*>/gi)]).toHaveLength(1);
+		expect(html).not.toContain("Homepage Title");
+	});
+
+	it("omits unverified AggregateRating from homepage structured data", async () => {
+		vi.mocked(fs.readFile).mockResolvedValue(
+			'<html><head><title>Home</title></head><body><div id="app"></div></body></html>',
+		);
+		const html = await (await handleWebApp(new Request("https://rxresu.me/"))).text();
+		expect(html).not.toContain("AggregateRating");
+	});
+
+	it.each([
+		["/ats-checker/", "/ats-checker"],
+		["/resume-templates/", "/resume-templates"],
+		["/resume-examples/software-engineer/", "/resume-examples/software-engineer"],
+		["/vs/zety/?utm=test", "/vs/zety?utm=test"],
+	])("301-redirects trailing-slash marketing route %s to %s", async (input, expected) => {
+		const response = await handleWebApp(new Request(`https://rxresu.me${input}`));
+		expect(response.status).toBe(301);
+		expect(response.headers.get("Location")).toBe(expected);
+	});
 });

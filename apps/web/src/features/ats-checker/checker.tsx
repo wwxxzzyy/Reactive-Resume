@@ -51,13 +51,15 @@ type AtsCheckerProps = {
 	signedIn: boolean;
 	/** Back from signing up with a file waiting to be imported. */
 	importPending: boolean;
+	/** Omit the default H1 block when embedded inside a dedicated ATS-system landing page. */
+	hideHeader?: boolean;
 };
 
 /**
  * The public checker: drop a PDF, watch three steps, then see the score, what could cost a match, and the file as
  * software reads it. "Fix these in the editor" imports the same file (after signing up, if needed) and opens Check.
  */
-export function AtsChecker({ signedIn, importPending }: AtsCheckerProps) {
+export function AtsChecker({ signedIn, importPending, hideHeader = false }: AtsCheckerProps) {
 	const navigate = useNavigate();
 	const [state, setState] = useState<State>({ name: "idle" });
 	const [posting, setPosting] = useState("");
@@ -145,7 +147,13 @@ export function AtsChecker({ signedIn, importPending }: AtsCheckerProps) {
 					onReset={() => setState({ name: "idle" })}
 				/>
 			) : (
-				<Idle error={state.error} posting={posting} onPosting={setPosting} onFile={(file) => void check(file)} />
+				<Idle
+					error={state.error}
+					posting={posting}
+					onPosting={setPosting}
+					onFile={(file) => void check(file)}
+					hideHeader={hideHeader}
+				/>
 			)}
 		</div>
 	);
@@ -165,9 +173,10 @@ type IdleProps = {
 	posting: string;
 	onPosting: (value: string) => void;
 	onFile: (file: File) => void;
+	hideHeader?: boolean;
 };
 
-function Idle({ error, posting, onPosting, onFile }: IdleProps) {
+function Idle({ error, posting, onPosting, onFile, hideHeader = false }: IdleProps) {
 	const id = useId();
 	const input = useRef<HTMLInputElement>(null);
 	const [dragging, setDragging] = useState(false);
@@ -182,19 +191,21 @@ function Idle({ error, posting, onPosting, onFile }: IdleProps) {
 	};
 
 	return (
-		<div className="mx-auto grid w-full max-w-[640px] gap-5.5 px-4 py-16 sm:py-18">
-			<div className="grid justify-items-center gap-2.5 text-center">
-				<h1 className="font-display text-[34px] leading-10 font-medium sm:text-[44px] sm:leading-[48px]">
-					<Trans>Free ATS Resume Checker &amp; Scanner</Trans>
-				</h1>
-				<p className="max-w-[540px] text-base leading-[25px] text-ink-2">
-					<Trans>
-						Can software read your resume? Upload a PDF to get an instant online ATS score and see the exact text
-						applicant tracking systems extract: what's missing, what's out of order, and how to fix it. Free, no account
-						needed.
-					</Trans>
-				</p>
-			</div>
+		<div className="mx-auto grid w-full max-w-[640px] gap-5.5 px-4 py-12 sm:py-16">
+			{!hideHeader && (
+				<div className="grid justify-items-center gap-2.5 text-center">
+					<h1 className="font-display text-[34px] leading-10 font-medium sm:text-[44px] sm:leading-[48px]">
+						<Trans>Free ATS Resume Checker &amp; Scanner</Trans>
+					</h1>
+					<p className="max-w-[540px] text-base leading-[25px] text-ink-2">
+						<Trans>
+							Can software read your resume? Upload a PDF to get an instant online ATS score and see the exact text
+							applicant tracking systems extract: what's missing, what's out of order, and how to fix it. Free, no
+							account needed.
+						</Trans>
+					</p>
+				</div>
+			)}
 
 			{/* A drop zone, not a form: the card takes a dropped file; its buttons take the keyboard. */}
 			{/* oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- dropping is pointer-only; "choose a file" is the keyboard path. */}

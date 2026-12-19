@@ -32,10 +32,12 @@ import { handleSchemaJson } from "../static/schema";
 import {
 	handleLlms,
 	handleLlmsFull,
+	handleIndexNowKey,
 	handlePagesSitemap,
 	handleResumesSitemap,
 	handleRobots,
 	handleSitemap,
+	INDEXNOW_KEY,
 } from "../static/seo";
 import { handleUpload } from "../static/uploads";
 import { handleWebApp, isProfilePath, isPublicResumePath, serveWebDistStatic } from "../static/web";
@@ -235,6 +237,7 @@ export function createApp(options: AppOptions = {}) {
 	);
 	app.get("/llms.txt", () => handleLlms());
 	app.get("/llms-full.txt", () => handleLlmsFull());
+	app.get(`/${INDEXNOW_KEY}.txt`, () => handleIndexNowKey());
 
 	// Compresses only the web app's files and HTML shells: every route registered above answers before reaching
 	// it, so API, MCP, and upload streams are never buffered or re-encoded. Where a CDN serves the static files

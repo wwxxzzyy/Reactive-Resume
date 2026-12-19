@@ -112,10 +112,61 @@ const COMPETITOR_VS_PATHS = [
 	},
 ] as const;
 
+const ATS_SYSTEM_PATHS = [
+	{
+		slug: "workday",
+		name: "Workday",
+		title: "Free Workday ATS Resume Checker & PDF Parser Test | DipperGo",
+		description:
+			"Test how Workday parses your resume PDF for free in your browser. Catch autofill errors, date format bugs, multi-column text scrambling, and missing keywords — zero uploads.",
+	},
+	{
+		slug: "greenhouse",
+		name: "Greenhouse",
+		title: "Free Greenhouse ATS Resume Checker & Keyword Scanner | DipperGo",
+		description:
+			"Check if your resume PDF parses cleanly in Greenhouse ATS. Test text extraction, reading order, contact details, and job description keyword match for free in your browser.",
+	},
+	{
+		slug: "taleo",
+		name: "Oracle Taleo",
+		title: "Free Taleo ATS Resume Checker & Format Test | DipperGo",
+		description:
+			"Test your resume PDF against Oracle Taleo's strict ATS parser for free. Detect tables, columns, font encoding issues, and missing keywords before applying — 100% in-browser.",
+	},
+	{
+		slug: "lever",
+		name: "Lever",
+		title: "Free Lever ATS Resume Checker & Parser Test | DipperGo",
+		description:
+			"Check how Lever ATS parses your resume PDF for free in your browser. Verify text extraction, skills parsing, and job description keyword coverage with zero uploads.",
+	},
+	{
+		slug: "icims",
+		name: "iCIMS",
+		title: "Free iCIMS ATS Resume Checker & Score Test | DipperGo",
+		description:
+			"Test your resume PDF against iCIMS ATS parsing rules for free. Check contact extraction, section headings, reading order, and keyword match privately in your browser.",
+	},
+] as const;
+
+const KEYWORD_SCANNER_TITLE = "Free Resume Keyword Scanner & Job Description Matcher (No Login) | DipperGo";
+const KEYWORD_SCANNER_DESCRIPTION =
+	"Free online resume keyword scanner. Paste your resume and job description to see your instant ATS keyword match score and missing skills — 100% private, zero uploads, no paywall.";
+
+const formatTemplateName = (id: string) =>
+	id
+		.split("-")
+		.map((part) => (part === "ats" ? "ATS" : part === "cv" ? "CV" : part.charAt(0).toUpperCase() + part.slice(1)))
+		.join(" ");
+
 const indexableAppPaths = new Set([
 	"/ats-checker",
+	"/resume-keyword-scanner",
 	"/resume-templates",
 	"/resume-examples",
+	...ATS_SYSTEM_PATHS.map((system) => `/ats-checker/${system.slug}`),
+	...primaryTemplates.map((id) => `/resume-templates/${id}`),
 	...ROLE_EXAMPLE_PATHS.map((role) => `/resume-examples/${role.slug}`),
 	...COMPETITOR_VS_PATHS.map((competitor) => `/vs/${competitor.slug}`),
 ]);
@@ -352,13 +403,6 @@ function homepageStructuredData(origin: string): StructuredData {
 				},
 				publisher: { "@id": `${origin}/#organization` },
 				screenshot: `${origin}/opengraph/banner.jpg`,
-				aggregateRating: {
-					"@type": "AggregateRating",
-					ratingValue: "4.9",
-					ratingCount: "1480",
-					bestRating: "5",
-					worstRating: "1",
-				},
 				featureList: [
 					"Live visual resume editor with instant page-break calculation",
 					`${primaryTemplates.length} recruiter-approved ATS-friendly resume templates`,
@@ -669,7 +713,6 @@ function createPageSeoMarkup(options: PageSeoOptions) {
 		${bingVerification}
 		<meta name="ai-content-declaration" content="human-authored">
 		<meta name="author" content="DipperGo">
-		<meta name="application-name" content="DipperGo">
 		<meta name="rating" content="general">
 		<meta name="revisit-after" content="3 days">
 		<meta name="distribution" content="global">
@@ -679,9 +722,22 @@ function createPageSeoMarkup(options: PageSeoOptions) {
 		<meta name="keywords" content="free resume builder no paywall, free resume builder without paying, free resume builder no credit card, truly free resume builder, free ATS resume checker, free resume examples by role, free CV maker online, ATS friendly resume templates, resume builder PDF download, Word DOCX resume, resume tailor, job application tracker, curriculum vitae maker, DipperGo">
 		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 		<meta property="og:locale" content="${options.locale.replace("-", "_")}">
+		<meta name="twitter:site" content="@dippergo">
+		<meta name="twitter:creator" content="@dippergo">
 		${socialMetaTags({ type: "website", title: options.title, description: options.description, url, image: options.imageUrl })}
 		${jsonLdScript(options.structuredData)}
 	`;
+}
+
+/** Strips any pre-existing page-level SEO tags from the HTML shell so injected canonical/social/robots tags never duplicate. */
+function stripManagedSeoTags(html: string): string {
+	return html
+		.replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>\s*/gi, "")
+		.replace(/<meta\b[^>]*\b(?:property|name)=["'](?:og:|twitter:)[^"']*["'][^>]*>\s*/gi, "")
+		.replace(
+			/<meta\b[^>]*\bname=["'](?:robots|author|rating|revisit-after|distribution|coverage|format-detection|language|keywords)["'][^>]*>\s*/gi,
+			"",
+		);
 }
 
 /** The title and description a page was built with, still HTML-escaped. */
@@ -856,6 +912,122 @@ const prerenderedPages: Record<
 		image: "/opengraph/banner.jpg",
 		structuredData: resumeExamplesStructuredData,
 	},
+	"/resume-keyword-scanner": {
+		name: "resume-keyword-scanner",
+		meta: { title: KEYWORD_SCANNER_TITLE, description: KEYWORD_SCANNER_DESCRIPTION },
+		image: "/opengraph/ats-checker.png",
+		structuredData: (origin: string): StructuredData => ({
+			"@context": "https://schema.org",
+			"@graph": [
+				organization(origin),
+				{
+					"@type": "BreadcrumbList",
+					itemListElement: [
+						{ "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+						{
+							"@type": "ListItem",
+							position: 2,
+							name: "Resume Keyword Scanner",
+							item: `${origin}/resume-keyword-scanner`,
+						},
+					],
+				},
+				{
+					"@type": "WebApplication",
+					name: "Free Resume Keyword Scanner & JD Matcher",
+					url: `${origin}/resume-keyword-scanner`,
+					description: KEYWORD_SCANNER_DESCRIPTION,
+					applicationCategory: "BusinessApplication",
+					operatingSystem: "Web",
+					isAccessibleForFree: true,
+					offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+					provider: { "@id": `${origin}/#organization` },
+				},
+			],
+		}),
+	},
+	...Object.fromEntries(
+		ATS_SYSTEM_PATHS.map((system) => [
+			`/ats-checker/${system.slug}`,
+			{
+				name: `ats-checker/${system.slug}`,
+				meta: { title: system.title, description: system.description },
+				image: "/opengraph/ats-checker.png",
+				structuredData: (origin: string): StructuredData => ({
+					"@context": "https://schema.org",
+					"@graph": [
+						organization(origin),
+						{
+							"@type": "BreadcrumbList",
+							itemListElement: [
+								{ "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+								{ "@type": "ListItem", position: 2, name: "ATS Checker", item: `${origin}/ats-checker` },
+								{
+									"@type": "ListItem",
+									position: 3,
+									name: `${system.name} ATS Checker`,
+									item: `${origin}/ats-checker/${system.slug}`,
+								},
+							],
+						},
+						{
+							"@type": "WebApplication",
+							name: `${system.name} ATS Resume Checker`,
+							url: `${origin}/ats-checker/${system.slug}`,
+							description: system.description,
+							applicationCategory: "BusinessApplication",
+							operatingSystem: "Web",
+							isAccessibleForFree: true,
+							offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+							provider: { "@id": `${origin}/#organization` },
+						},
+					],
+				}),
+			},
+		]),
+	),
+	...Object.fromEntries(
+		primaryTemplates.map((templateId) => {
+			const name = formatTemplateName(templateId);
+			const title = `${name} Free ATS Resume Template (PDF & Word DOCX) | DipperGo`;
+			const description = `Download the free ${name} ATS resume & CV template. 100% free vector PDF & editable Word DOCX export with no paywall or watermark.`;
+			return [
+				`/resume-templates/${templateId}`,
+				{
+					name: `resume-templates/${templateId}`,
+					meta: { title, description },
+					image: `/templates/jpg/${templateId}.jpg`,
+					structuredData: (origin: string): StructuredData => ({
+						"@context": "https://schema.org",
+						"@graph": [
+							organization(origin),
+							{
+								"@type": "BreadcrumbList",
+								itemListElement: [
+									{ "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+									{ "@type": "ListItem", position: 2, name: "Resume Templates", item: `${origin}/resume-templates` },
+									{
+										"@type": "ListItem",
+										position: 3,
+										name: `${name} Resume Template`,
+										item: `${origin}/resume-templates/${templateId}`,
+									},
+								],
+							},
+							{
+								"@type": "WebPage",
+								name: title,
+								description,
+								url: `${origin}/resume-templates/${templateId}`,
+								image: `${origin}/templates/jpg/${templateId}.jpg`,
+								isPartOf: { "@type": "WebSite", "@id": `${origin}/#website`, name: "DipperGo", url: `${origin}/` },
+							},
+						],
+					}),
+				},
+			];
+		}),
+	),
 	...Object.fromEntries(
 		ROLE_EXAMPLE_PATHS.map((role) => [
 			`/resume-examples/${role.slug}`,
@@ -941,6 +1113,13 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = (pa
 	const requestedPath = requestUrl.pathname;
 	const pathname = requestedPath === "/index.html" ? "/" : requestedPath;
 
+	if (pathname.length > 1 && pathname.endsWith("/")) {
+		const trimmed = pathname.replace(/\/+$/, "");
+		if (trimmed.startsWith("/") && !trimmed.startsWith("//") && indexableAppPaths.has(trimmed)) {
+			return new Response(null, { status: 301, headers: { Location: `${trimmed}${requestUrl.search}` } });
+		}
+	}
+
 	if (!isAppSectionPath(pathname) && isAssetPath(pathname)) {
 		return new Response("Not Found", { status: 404 });
 	}
@@ -984,7 +1163,7 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = (pa
 
 		// The saved locale changes what this address shows, so caches have to key on the cookie.
 		return htmlResponse(
-			body.replace("</head>", () => `${markup}</head>`),
+			stripManagedSeoTags(body).replace("</head>", () => `${markup}</head>`),
 			{ ...headers, Vary: "Cookie" },
 			page,
 		);
